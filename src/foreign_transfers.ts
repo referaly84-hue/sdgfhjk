@@ -124,11 +124,11 @@ export const FOREIGN_CLUBS: any[] = [
 
 const MAX_FOREIGN_OFFERS_PER_BUYER_SEASON = 1;
 const MAX_FOREIGN_PENDING_PER_BUYER = 1;
-const MAX_FOREIGN_PENDING_LEAGUE_WIDE = 6;
-const MAX_FOREIGN_AUTO_OFFERS_PER_SEASON = 24;
-const MAX_FOREIGN_OFFERS_PER_RU_CLUB_SEASON = 3;
-const FOREIGN_LEAGUE_MATCH_GAP = 4;
-const FOREIGN_RU_CLUB_MATCH_GAP = 4;
+const MAX_FOREIGN_PENDING_LEAGUE_WIDE = 3;
+const MAX_FOREIGN_AUTO_OFFERS_PER_SEASON = 10;
+const MAX_FOREIGN_OFFERS_PER_RU_CLUB_SEASON = 2;
+const FOREIGN_LEAGUE_MATCH_GAP = 12;
+const FOREIGN_RU_CLUB_MATCH_GAP = 8;
 const FNL_MAX_BUYER_REPUTATION = 67;
 
 function getForeignClubTier(c: any): "top" | "mid" | "lower" | "modest" {
@@ -519,6 +519,7 @@ export async function createForeignOfferWithAI(options: {
   performanceReason?: string;
   triggerReason?: string;
   preferLoan?: boolean;
+  preferredType?: "transfer" | "loan";
   seasonStats?: any;
   preferredBuyerId?: string;
   llmJSON?: (sys: string, prompt: string, opts?: any) => Promise<any>;
@@ -533,13 +534,18 @@ export async function createForeignOfferWithAI(options: {
   const isBench = Boolean(st?.isBenchTarget);
   const isFnl = String(clubCtx?.comp || club?.comp || "").toLowerCase() === "fnl";
   const targetSeason = clubCtx?.season || db2?.settings?.season || "2026/27";
-  let offerType: "transfer" | "loan" = options.preferLoan
-    ? "loan"
-    : isBench
-      ? (Math.random() < 0.7 ? "loan" : "transfer")
-      : isFnl
-        ? (Math.random() < 0.45 ? "loan" : "transfer")
-        : ((age <= 22 && Math.random() < 0.4) || Math.random() < 0.25 ? "loan" : "transfer");
+  let offerType: "transfer" | "loan" =
+    options.preferredType === "transfer" || options.preferredType === "loan"
+      ? options.preferredType
+      : options.preferLoan === true
+        ? "loan"
+        : options.preferLoan === false
+          ? "transfer"
+          : isBench
+            ? (Math.random() < 0.45 ? "loan" : "transfer")
+            : isFnl
+              ? (Math.random() < 0.25 ? "loan" : "transfer")
+              : ((age <= 21 && Math.random() < 0.24) || Math.random() < 0.16 ? "loan" : "transfer");
   let loanDurationCode = isBench && Math.random() < 0.45 ? "0.5" : (age <= 21 && Math.random() < 0.2 ? "1.5" : "1");
 
   let buyer = pickMatchingForeignClub(player, options.preferredBuyerId, clubCtx, db2, st);
@@ -563,15 +569,15 @@ export async function createForeignOfferWithAI(options: {
       const fnlNote = isFnl
         ? " Игрок выступает в Первой лиге России (ФНЛ). Топ-клубы сюда никогда не приходят — только скромные команды или клубы из очень слабых лиг строго из списка."
         : "";
-      const sys = `Ты — международный футбольный скаут. Сгенерируй реалистичное зарубежное предложение (выкуп или аренда) строго из переданного списка клубов.${fnlNote} Отвечай строго в JSON.`;
-      const prompt = `Игрок: ${player?.name || "Игрок"}, позиция: ${player?.pos || "ЦП"}, возраст: ${age}, клуб: «${club?.name || "Клуб"}». Статус: ${isBench ? "игрок скамейки/ротации (мало минут)" : "основная обойма"}.\nСезон: ${seasonStr || "регулярная игровая практика"}.\nПовод: ${triggerReason}.\nТип: ${offerType === "loan" ? `аренда (loan, ориентир ${formatForeignLoanDurationLabel(loanDurationCode)})` : "полноценный трансфер (transfer)"}, базовый расчёт: €${feeAmount}M.\nКлубы (выбери ТОЛЬКО из списка): ${clubList}.\nВерни JSON: {"buyerClub":"","type":"transfer|loan","loanDuration":"0.5|1|1.5|2","feeAmount":0,"wage":"","triggerReason":"","scoutReport":""}`;
+      const sys = `Ты — международный футбольный скаут. Сгенерируй реалистичное зарубежное предложение (полноценный трансфер или аренда) строго из переданного списка клубов. Полноценный выкуп (transfer) должен использоваться регулярно наряду с арендами.${fnlNote} Отвечай строго в JSON.`;
+      const prompt = `Игрок: ${player?.name || "Игрок"}, позиция: ${player?.pos || "ЦП"}, возраст: ${age}, клуб: «${club?.name || "Клуб"}». Статус: ${isBench ? "игрок скамейки/ротации (мало минут)" : "основная обойма"}.\nСезон: ${seasonStr || "регулярная игровая практика"}.\nПовод: ${triggerReason}.\nТребуемый формат: ${offerType === "loan" ? `аренда (loan, ориентир ${formatForeignLoanDurationLabel(loanDurationCode)})` : "полноценный трансфер (transfer)"}, базовый расчёт: €${feeAmount}M.\nКлубы (выбери ТОЛЬКО из списка): ${clubList}.\nВерни JSON: {"buyerClub":"","type":"${offerType}","loanDuration":"0.5|1|1.5|2","feeAmount":0,"wage":"","triggerReason":"","scoutReport":""}`;
       const aiRes = await options.llmJSON(sys, prompt, { task: "foreign-scout-offer", temp: 0.45, max: 600 });
       if (aiRes && typeof aiRes === "object") {
         if (aiRes.buyerClub) {
           const matched = allowedList.find((c) => c.name.toLowerCase() === String(aiRes.buyerClub).trim().toLowerCase());
           if (matched && (!isFnl || (getForeignClubTier(matched) === "modest" && Number(matched.reputation || 75) <= FNL_MAX_BUYER_REPUTATION))) buyer = matched;
         }
-        if (aiRes.type === "loan" || aiRes.type === "transfer") offerType = aiRes.type;
+        if (!options.preferredType && (aiRes.type === "loan" || aiRes.type === "transfer")) offerType = aiRes.type;
         if (offerType === "loan" && aiRes.loanDuration !== undefined) {
           loanDurationCode = normalizeForeignLoanCode(aiRes.loanDuration, loanDurationCode);
         }

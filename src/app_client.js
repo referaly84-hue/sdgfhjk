@@ -14553,27 +14553,40 @@ async function pgClub(app) {
     const offers = c.foreignOffers || [];
     const hist = c.foreignHistory || [];
     const scoutDecisions = c.foreignScoutDecisions || [];
+    const twInfo = c.transferWindow || S.st?.transferWindow || null;
+    const twOpen = twInfo ? !!twInfo.isOpen : true;
     cb.innerHTML = `
       <div class="panel" style="background:linear-gradient(135deg, #064e3b, #047857);color:#fff;border-radius:10px;margin-bottom:16px;box-shadow:0 4px 12px rgba(4,120,87,0.15)">
         <div class="row sp" style="flex-wrap:wrap;gap:12px;align-items:center">
           <div style="flex:1;min-width:260px">
-            <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-0.01em">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;font-weight:800;letter-spacing:-0.01em">
               <span>🌍 Международный скаутинг и трансферы за рубеж</span>
+              <span style="font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:6px;background:${twOpen ? 'rgba(220,252,231,0.2)' : 'rgba(254,226,226,0.22)'};border:1px solid ${twOpen ? 'rgba(167,243,208,0.55)' : 'rgba(252,165,165,0.6)'};color:#fff">
+                ${twOpen ? '🟢 ТО открыто · офферы приходят' : '🔒 ТО закрыто · только слежка'}
+              </span>
             </div>
             <p style="margin:6px 0 0;font-size:13.5px;color:#d1fae5;line-height:1.45">
-              ${String(c.team?.comp || '').toLowerCase() === 'fnl'
-                ? 'Зарубежные предложения в ФНЛ приходят редко и только от скромных команд или клубов из слабых лиг после длительного наблюдения по сезону.'
-                : 'Зарубежные скауты оценивают игроков на дистанции (от 4–10 матчей), учитывая стабильную статистику (голы+ассисты, оценки), трансферную стоимость игрока и место клуба в таблице. Единичный удачный матч не приводит к мгновенному офферу.'}
+              ${!twOpen
+                ? 'Сейчас трансферное окно закрыто: зарубежные клубы только наблюдают за игроками («На карандаше»), а официальные предложения (полноценный выкуп или аренда) начнут приходить только после открытия ТО.'
+                : (String(c.team?.comp || '').toLowerCase() === 'fnl'
+                  ? 'Зарубежные предложения в ФНЛ приходят редко и только от скромных команд или клубов из слабых лиг после длительного наблюдения по сезону.'
+                  : 'Зарубежные скауты оценивают игроков на дистанции (от 4–10 матчей), учитывая стабильную статистику (голы+ассисты, оценки), трансферную стоимость игрока и место клуба в таблице. Возможны как полноценные трансферы, так и аренды.')}
             </p>
           </div>
           ${S.me?.role === 'admin' ? `
           <div>
-            <button class="btn" id="btn_req_foreign_scouts" style="background:#facc15;color:#0d2f21;font-weight:800;border:0;box-shadow:0 2px 8px rgba(0,0,0,0.2);cursor:pointer;padding:10px 18px" title="Запрос оценки скаутов (доступно администратору)">
+            <button class="btn" id="btn_req_foreign_scouts" ${!twOpen ? 'disabled' : ''} style="background:${twOpen ? '#facc15;color:#0d2f21;cursor:pointer' : '#64748b;color:#e2e8f0;cursor:not-allowed;opacity:0.75'};font-weight:800;border:0;box-shadow:0 2px 8px rgba(0,0,0,0.2);padding:10px 18px" title="${twOpen ? 'Запрос оценки скаутов (доступно администратору)' : 'Доступно только при открытом трансферном окне'}">
               ⚡ Запросить оценку скаутов (ИИ)
             </button>
           </div>` : ''}
         </div>
       </div>
+
+      ${!twOpen ? `
+        <div class="panel" style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;margin-bottom:16px;padding:12px 16px">
+          <b>🔒 Трансферное окно закрыто:</b> зарубежные скауты продолжают отслеживать выступления ваших игроков в матчах, но новые официальные предложения не формируются до открытия следующего трансферного окна.
+        </div>
+      ` : ''}
 
       <div class="panel">
         <div class="row sp" style="margin-bottom:12px;align-items:center">
@@ -14649,12 +14662,14 @@ async function pgClub(app) {
           </div>
         ` : `
           <div class="empty" style="padding:28px 16px;text-align:center">
-            <div style="font-size:36px;margin-bottom:8px">🔭</div>
-            <div style="font-weight:700;font-size:15px;color:#1e293b">Активных зарубежных предложений сейчас нет</div>
+            <div style="font-size:36px;margin-bottom:8px">${twOpen ? '🔭' : '🔒'}</div>
+            <div style="font-weight:700;font-size:15px;color:#1e293b">${twOpen ? 'Активных зарубежных предложений сейчас нет' : 'Трансферное окно закрыто — предложений нет'}</div>
             <p class="muted small" style="max-width:560px;margin:6px auto 14px">
-              ${String(c.team?.comp || '').toLowerCase() === 'fnl'
-                ? 'В ФНЛ зарубежных предложений очень мало: скауты слабых команд и очень слабых зарубежных лиг долго присматриваются к игрокам и выходят с оффером лишь в редких случаях.'
-                : 'Зарубежные скауты не спешат с офферами: сначала они наблюдают за игроком от 5–10 матчей, оценивают стабильность и могут как направить предложение, так и отказаться от игрока.'}${S.me?.role === 'admin' ? ' Вы также можете запросить оценку скаутов прямо сейчас по кнопке выше.' : ''}
+              ${!twOpen
+                ? 'Зарубежные клубы сейчас только следят за игроками по ходу матчей. Когда трансферное окно откроется, самые активные скауты смогут направить официальные предложения.'
+                : (String(c.team?.comp || '').toLowerCase() === 'fnl'
+                  ? 'В ФНЛ зарубежных предложений очень мало: скауты слабых команд и очень слабых зарубежных лиг долго присматриваются к игрокам и выходят с оффером лишь в редких случаях.'
+                  : 'Зарубежные скауты не спешат с офферами: сначала они наблюдают за игроком от 5–10 матчей, оценивают стабильность и могут как направить предложение, так и отказаться от игрока.')}${(twOpen && S.me?.role === 'admin') ? ' Вы также можете запросить оценку скаутов прямо сейчас по кнопке выше.' : ''}
             </p>
           </div>
         `}

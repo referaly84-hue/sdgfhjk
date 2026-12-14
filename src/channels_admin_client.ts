@@ -54,7 +54,7 @@ const RULE_LABELS: Array<{ key: string; title: string; desc: string; forChannels
   { key: "nationalExtended", title: "Расширенный состав сборной", desc: "Карточка + список вызова сразу при публикации", forChannels: ["matchtv", "national", "national_u21", "personal_bot"] },
   { key: "nationalFinal", title: "Итоговый вызов (кого вызвали)", desc: "Финальная заявка сборной сразу при публикации", forChannels: ["matchtv", "national", "national_u21", "personal_bot"] },
   { key: "liveMatchEvents", title: "Лайв-события матчей", desc: "Старт, голы, карточки, перерыв, итог и интервью (только ТВ)", forChannels: ["matchtv"] },
-  { key: "transfersAndNews", title: "Трансферы, жеребьёвки и новости", desc: "Сделки клубов, вызовы и студийные эфиры", forChannels: ["matchtv", "rpl", "fnl", "cup"] },
+  { key: "transfersAndNews", title: "Трансферы, жеребьёвки и новости", desc: "Жеребьёвки и новости лиг (все трансферы и зарубежные запросы — только в ТВ)", forChannels: ["matchtv", "rpl", "fnl", "cup"] },
 ];
 
 const KIND_LABELS: Array<{ id: PreviewKind; label: string; comps?: string[] }> = [

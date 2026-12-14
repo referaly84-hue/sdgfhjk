@@ -1454,13 +1454,25 @@ export function createChannelsController(ctx: ChannelsServerContext) {
     return { channelId, channelName: cfg.name, ok, error: ok ? undefined : errMsg };
   }
 
-  function resolveAutoChannels(comp: string, ruleKey: ChannelRuleKey, extraComps: string[] = []): ChannelId[] {
+  const MATCHTV_ONLY_KINDS = new Set(["transfer", "transfer_offer", "foreign_offer"]);
+
+  function resolveAutoChannels(
+    comp: string,
+    ruleKey: ChannelRuleKey,
+    extraComps: string[] = [],
+    opts?: { kind?: string; onlyMatchTv?: boolean }
+  ): ChannelId[] {
     const specs = getChannelSpecs();
     const targets: ChannelId[] = [];
+    const onlyMatchTv =
+      ruleKey === "liveMatchEvents" ||
+      Boolean(opts?.onlyMatchTv) ||
+      (opts?.kind ? MATCHTV_ONLY_KINDS.has(opts.kind) : false);
+
     const consider = (cid: ChannelId | null) => {
       if (!cid || targets.includes(cid)) return;
-      // Матчи транслируются только в ТВ (не в РПЛ, ФНЛ, Кубок, Сборную или личный бот)
-      if (ruleKey === "liveMatchEvents" && cid !== "matchtv") return;
+      // Матчи и трансферы транслируются только в ТВ (не в РПЛ, ФНЛ, Кубок, Сборную или личный бот)
+      if (onlyMatchTv && cid !== "matchtv") return;
       const cfg = specs[cid];
       if (!cfg || !cfg.enabled) return;
       if (!cfg.rules?.[ruleKey]) return;
@@ -1478,8 +1490,8 @@ export function createChannelsController(ctx: ChannelsServerContext) {
 
     // 1. ТВ получает ВСЁ
     consider("matchtv");
-    // 2. Матчи не транслируются в профильные каналы РПЛ, ФНЛ, Кубка и Сборной — туда уходит всё остальное
-    if (ruleKey !== "liveMatchEvents") {
+    // 2. Матчи и трансферы не рассылаются в профильные каналы РПЛ, ФНЛ, Кубка и Сборной
+    if (!onlyMatchTv) {
       consider(mapCompetitionToChannel(comp));
       for (const ec of extraComps) consider(mapCompetitionToChannel(ec));
       // 3. Личный бот (если включено правило)
@@ -1488,10 +1500,14 @@ export function createChannelsController(ctx: ChannelsServerContext) {
     return targets;
   }
 
-  function enqueueRoutedText(comp: string, text: string, opts?: { ruleKey?: ChannelRuleKey; extraComps?: string[]; kind?: string }) {
+  function enqueueRoutedText(
+    comp: string,
+    text: string,
+    opts?: { ruleKey?: ChannelRuleKey; extraComps?: string[]; kind?: string; onlyMatchTv?: boolean }
+  ) {
     if (process.env.NODE_ENV === "test" || !text) return;
     const ruleKey: ChannelRuleKey = opts?.ruleKey || "liveMatchEvents";
-    const channels = resolveAutoChannels(comp, ruleKey, opts?.extraComps || []);
+    const channels = resolveAutoChannels(comp, ruleKey, opts?.extraComps || [], opts);
     for (const channelId of channels) {
       if (channelId === "personal_bot") continue; // для массовой рассылки в бот используем явные триггеры (00:01 / сборная / посты)
       for (const part of ctx.splitTgText(text)) {
