@@ -18289,9 +18289,13 @@ function parseJSON(t) {
   throw new Error("\u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u044C \u0432\u0435\u0440\u043D\u0443\u043B\u0430 \u043D\u0435-JSON");
 }
 var llmJSON = async (s, u, o) => parseJSON(await llm(s, u, o));
-var CARD_SYS = `\u0422\u044B \u2014 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u044B\u0439 \u0441\u043A\u0430\u0443\u0442-\u0430\u043D\u0430\u043B\u0438\u0442\u0438\u043A \u0434\u043B\u044F \u0441\u0438\u043C\u0443\u043B\u044F\u0442\u043E\u0440\u0430. \u041F\u043E \u0438\u043C\u0435\u043D\u0438 \u0438\u0433\u0440\u043E\u043A\u0430 \u0432\u0435\u0440\u043D\u0438 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0432 JSON. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439 \u0442\u043E\u043B\u044C\u043A\u043E \u0442\u043E, \u0447\u0442\u043E \u0437\u043D\u0430\u0435\u0448\u044C \u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u043D\u043E; \u0435\u0441\u043B\u0438 \u0438\u0433\u0440\u043E\u043A\u0430 \u043D\u0435 \u0437\u043D\u0430\u0435\u0448\u044C \u2014 \u0432\u0435\u0440\u043D\u0438 {"found":false}. \u041D\u0435 \u0432\u044B\u0434\u0443\u043C\u044B\u0432\u0430\u0439. \u041D\u0435 \u043F\u0438\u0448\u0438 \u043E \u043B\u0438\u0447\u043D\u043E\u0439 \u0436\u0438\u0437\u043D\u0438, \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u0435, \u0441\u043A\u0430\u043D\u0434\u0430\u043B\u0430\u0445 \u2014 \u0442\u043E\u043B\u044C\u043A\u043E \u0441\u043F\u043E\u0440\u0442.
-\u0424\u043E\u0440\u043C\u0430\u0442 \u043E\u0434\u043D\u043E\u0433\u043E \u0438\u0433\u0440\u043E\u043A\u0430: {"found":true,"name":"\u0418\u043C\u044F \u0424\u0430\u043C\u0438\u043B\u0438\u044F \u043F\u043E-\u0440\u0443\u0441\u0441\u043A\u0438","pos":"\u043E\u0434\u043D\u0430 \u0438\u0437: ${POSES.join(", ")}","altPositions":["\u0434\u043E 2 \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043F\u043E\u0437\u0438\u0446\u0438\u0439 \u0438\u0433\u0440\u043E\u043A\u0430 \u0438\u0437 \u0442\u043E\u0433\u043E \u0436\u0435 \u0441\u043F\u0438\u0441\u043A\u0430, \u043B\u0438\u0431\u043E [] \u0435\u0441\u043B\u0438 \u0438\u0433\u0440\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u043E\u0434\u043D\u043E\u0439"],"born":"YYYY-MM-DD \u0438\u043B\u0438 YYYY","nation":"\u0441\u0442\u0440\u0430\u043D\u0430/\u0433\u0440\u0430\u0436\u0434\u0430\u043D\u0441\u0442\u0432\u043E (\u0420\u043E\u0441\u0441\u0438\u044F, \u0411\u0435\u043B\u043E\u0440\u0443\u0441\u0441\u0438\u044F, \u0410\u0440\u043C\u0435\u043D\u0438\u044F, \u041A\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043D, \u0411\u0440\u0430\u0437\u0438\u043B\u0438\u044F \u0438 \u0442.\u0434.)","playedForOtherNationalTeam":false,"otherNationalTeam":"\u0435\u0441\u043B\u0438 \u0438\u0433\u0440\u043E\u043A \u0437\u0430\u0438\u0433\u0440\u0430\u043D \u0437\u0430 \u043D\u0430\u0446\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u0443\u044E \u0441\u0431\u043E\u0440\u043D\u0443\u044E \u0434\u0440\u0443\u0433\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u044B (\u043D\u0430\u043F\u0440. \u0410\u0440\u043C\u0435\u043D\u0438\u044F, \u0413\u0440\u0443\u0437\u0438\u044F, \u0421\u0435\u0440\u0431\u0438\u044F, \u041A\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043D), \u0443\u043A\u0430\u0437\u0430\u0442\u044C \u0442\u043E\u0447\u043D\u043E\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u044D\u0442\u043E\u0439 \u0441\u0431\u043E\u0440\u043D\u043E\u0439, \u0438\u043D\u0430\u0447\u0435 \u043F\u0443\u0441\u0442\u0430\u044F \u0441\u0442\u0440\u043E\u043A\u0430","realClub":"","style":"\u043A\u0430\u043A \u0438\u0433\u0440\u0430\u0435\u0442, \u043B\u044E\u0431\u0438\u043C\u044B\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u043D\u0430 \u043F\u043E\u043B\u0435, 1\u20132 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F","achievements":["\u0433\u043B\u0430\u0432\u043D\u044B\u0435 \u0434\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u044F"],"stats2y":"\u0440\u0435\u0430\u043B\u044C\u043D\u0430\u044F \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u0437\u0430 2 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0445 \u0441\u0435\u0437\u043E\u043D\u0430 \u043A\u0440\u0430\u0442\u043A\u043E","form":"\u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u0438 \u0442\u0440\u0435\u043D\u0434","character":"\u0442\u0435\u043C\u043F\u0435\u0440\u0430\u043C\u0435\u043D\u0442 \u043D\u0430 \u043F\u043E\u043B\u0435: \u0441\u043F\u043E\u043A\u043E\u0439\u043D\u044B\u0439, \u0432\u0441\u043F\u044B\u043B\u044C\u0447\u0438\u0432\u044B\u0439, \u043B\u0438\u0434\u0435\u0440, \u043B\u0435\u0433\u043A\u043E \u043F\u0440\u043E\u0432\u043E\u0446\u0438\u0440\u0443\u0435\u0442\u0441\u044F \u0438 \u0442.\u043F.","news":"\u0441\u043F\u043E\u0440\u0442\u0438\u0432\u043D\u044B\u0435 \u043D\u043E\u0432\u043E\u0441\u0442\u0438 \u0437\u0430 \u0433\u043E\u0434 \u043A\u0440\u0430\u0442\u043A\u043E"}
-\u0414\u043B\u044F \u0441\u043F\u0438\u0441\u043A\u0430 \u0438\u043C\u0451\u043D \u0432\u0435\u0440\u043D\u0438 {"players":[...]} \u0432 \u0442\u043E\u043C \u0436\u0435 \u043F\u043E\u0440\u044F\u0434\u043A\u0435.`;
+var CARD_SYS = `Ты — жёсткий, объективный футбольный скаут-аналитик для симулятора. По имени игрока верни карточку в JSON.
+ГЛАВНЫЕ ПРАВИЛА:
+1. ТОЛЬКО РЕАЛЬНЫЕ ДАННЫЕ: используй строго достоверные факты о реальном футболисте. Если игрока не знаешь или не уверен, кто это — верни СТРОГО {"found":false}. Никогда не выдумывай клубы, статистику, даты рождения, трофеи и характеристики.
+2. ВСЯ ПРАВДА БЕЗ ПРИКРАС: не пиши шаблонно-хвалебные портреты! Оценивай максимально честно: указывай не только плюсы, но и реальные минусы, игровые огрехи, слабые места (нехватка скорости, плохая реализация, привозы в обороне, потеря позиции, плохая форма, спад, проигрыш конкуренции, травматичность на футбольном поле, грубость, карточки, конфликтность или нестабильная психология). Если статистика за последние 2 года слабая или почти не играл — так и пиши, не приукрашивай.
+3. НЕ ПИШИ про личную жизнь, семью и бытовые болезни — только спорт, карьера, игра и поведение на поле и вокруг команды.
+Формат одного игрока: {"found":true,"name":"Имя Фамилия по-русски","pos":"одна из: ${POSES.join(", ")}","altPositions":["до 2 дополнительных реальных позиций игрока из того же списка, либо [] если играет только на одной"],"born":"YYYY-MM-DD или YYYY","nation":"страна/гражданство (Россия, Белоруссия, Армения, Казахстан, Бразилия и т.д.)","playedForOtherNationalTeam":false,"otherNationalTeam":"если игрок заигран за национальную сборную другой страны (напр. Армения, Грузия, Сербия, Казахстан), указать точное название этой сборной, иначе пустая строка","realClub":"","style":"честный разбор игры: как действует на поле, плюсы и реальные слабости/недостатки, 1–2 предложения","achievements":["реальные главные достижения, или [] если серьёзных титулов нет"],"stats2y":"реальная статистика за 2 последних сезона кратко (даже если скромная или сидел в запасе)","form":"реальная текущая форма и спады/подъёмы","character":"честный темперамент и характер на поле: например спокойный, вспыльчивый, часто срывается на карточки, лидер, нестабильный, избегает стыков и т.п.","news":"реальные спортивные новости за год кратко (трансферы, критика, потеря места в основе, вызовы в сборную и т.п.)"}
+Для списка имён верни {"players":[...]} строго в том же порядке.`;
 function cardFrom(c, extra = {} as any) {
   const hasOtherCap = !!(c.playedForOtherNationalTeam || c.otherNationalTeam && norm(c.otherNationalTeam) !== "\u0440\u043E\u0441\u0441\u0438\u044F" || extra.otherNationalTeam && norm(extra.otherNationalTeam) !== "\u0440\u043E\u0441\u0441\u0438\u044F" || extra.playedForOtherNationalTeam);
   const cPos = c.pos ? normPosCode(c.pos) : "";
@@ -19487,7 +19491,7 @@ async function enrichAiClubsLineupsAndTactics(ctx: any, f: any) {
     sideSections.push(
 `СТОРОНА "${s}" — Клуб «${ctx.sides[s].name}» (${s === "home" ? "Дома" : "В гостях"} против «${ctx.sides[oppSide].name}»)
 Турнир: ${ctx.comp} · ${ctx.roundLabel || ""} · Таблица: ${ctx.tableStandings?.[s] || "нет"} (соперник: ${ctx.tableStandings?.[oppSide] || "нет"})
-Тренер: ${coach?.name || "Штаб"}, стиль: ${coach?.styleTitle || coach?.style || "сбалансированный"}, любимая схема: ${coach?.favoriteFormation || "4-3-3"}
+Тренер: ${coach?.name || "Штаб"}${coach?.styleTitle || coach?.style ? `, стиль: ${coach.styleTitle || coach.style}` : ""}${coach?.favoriteFormation ? `, любимая схема: ${coach.favoriteFormation}` : ""}
 Базовая авто-схема: ${baseL.formation || "4-3-3"}, лимит легионеров на поле: ${lim?.onPitch ?? "без лимита"}, максимум замен: ${ctx.subRules?.maxSubs ?? 5}
 Доступные игроки (ID|Имя|Позиции|Статистика/Профиль|Энергия):
 ${listText}`
@@ -20371,7 +20375,18 @@ function buildUser(ctx, a, b, st, issues, mode = "full", partInfo?: { partNum: n
   const cInfo = (s) => {
     const c = ctx.coaches[s];
     const staffNote = ctx.staff?.[s] && ctx.staff[s] !== "\u043D\u0435\u0442 \u0434\u0430\u043D\u043D\u044B\u0445 \u043E \u0440\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u043D\u043E\u043C \u0448\u0442\u0430\u0431\u0435" ? ` \u0422\u0440\u0435\u043D\u0435\u0440\u0441\u043A\u0438\u0439 \u0448\u0442\u0430\u0431: ${ctx.staff[s]}.` : "";
-    return `${c.coach.name} (${c.coach.nationality || "\u0420\u043E\u0441\u0441\u0438\u044F"}, ${c.coach.age || 45} \u043B\u0435\u0442, \u0444\u0438\u043B\u043E\u0441\u043E\u0444\u0438\u044F: ${c.coach.styleTitle || c.coach.style}). \u0425\u0430\u0440\u0430\u043A\u0442\u0435\u0440 \u043D\u0430 \u0431\u0440\u043E\u0432\u043A\u0435: ${c.coach.temperament || "\u0443\u0440\u0430\u0432\u043D\u043E\u0432\u0435\u0448\u0435\u043D\u043D\u044B\u0439"}. \u041B\u044E\u0431\u0438\u043C\u0430\u044F \u0441\u0445\u0435\u043C\u0430: ${c.coach.favoriteFormation || "4-3-3"}. \u0426\u0438\u0442\u0430\u0442\u0430: ${c.coach.quote || "\xAB\u0418\u0433\u0440\u0430\u0442\u044C \u043D\u0430 \u043F\u043E\u0431\u0435\u0434\u0443\xBB"}.${staffNote}`;
+    const metaParts = [
+      c.coach.nationality || "",
+      Number(c.coach.age) > 0 ? `${c.coach.age} лет` : "",
+      (c.coach.styleTitle || c.coach.style) ? `философия: ${c.coach.styleTitle || c.coach.style}` : ""
+    ].filter(Boolean);
+    const tailParts = [
+      c.coach.temperament ? `Характер на бровке: ${c.coach.temperament}.` : "",
+      c.coach.favoriteFormation ? `Любимая схема: ${c.coach.favoriteFormation}.` : "",
+      c.coach.quote ? `Цитата: ${c.coach.quote}.` : "",
+      c.coach.styleDesc ? `Досье: ${String(c.coach.styleDesc).slice(0, 320)}.` : ""
+    ].filter(Boolean);
+    return `${c.coach.name}${metaParts.length ? ` (${metaParts.join(", ")})` : ""}.${tailParts.length ? " " + tailParts.join(" ") : ""}${staffNote}`;
   };
   const supportsVar = ctx.supportsVar !== undefined ? !!ctx.supportsVar : !!ctx.refereeCrew?.var;
   const refInfo = () => {
@@ -29647,15 +29662,16 @@ function getCoachForTeam(tid) {
         id: foundHead.id,
         name: foundHead.name,
         clubName: t.name,
-        nationality: foundHead.nationality || "\u0420\u043E\u0441\u0441\u0438\u044F",
-        age: foundHead.age || 45,
+        nationality: foundHead.nationality || "",
+        age: foundHead.age || 0,
         style: foundHead.style || "possession",
-        styleTitle: foundHead.styleTitle || "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0441\u0442\u0438\u043B\u044C",
+        styleTitle: foundHead.styleTitle || "",
         styleDesc: foundHead.bio || "",
-        favoriteFormation: foundHead.favoriteFormation || "4-3-3",
-        reputation: foundHead.reputation || 80,
-        temperament: foundHead.temperament || "\u0423\u0440\u0430\u0432\u043D\u043E\u0432\u0435\u0448\u0435\u043D\u043D\u044B\u0439",
-        quote: foundHead.quote || "\xAB\u0414\u0438\u0441\u0446\u0438\u043F\u043B\u0438\u043D\u0430 \u0438 \u043A\u043E\u043C\u0430\u043D\u0434\u043D\u0430\u044F \u0438\u0433\u0440\u0430 \u2014 \u0437\u0430\u043B\u043E\u0433 \u0443\u0441\u043F\u0435\u0445\u0430\xBB"
+        favoriteFormation: foundHead.favoriteFormation || "",
+        reputation: Number(foundHead.reputation) || 0,
+        temperament: foundHead.temperament || "",
+        quote: foundHead.quote || "",
+        verified: !!foundHead.verified
       };
     }
   }
@@ -29672,9 +29688,9 @@ function getCoachForTeam(tid) {
       style: "possession",
       styleTitle: t.coachVacant ? "\u0418.\u043E. / \u0422\u0440\u0435\u043D\u0435\u0440 \u043D\u0435 \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D" : "\u0422\u0440\u0435\u043D\u0435\u0440 \u043D\u0435 \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D",
       styleDesc: "",
-      favoriteFormation: "4-3-3",
-      reputation: 50,
-      temperament: "\u0423\u0440\u0430\u0432\u043D\u043E\u0432\u0435\u0448\u0435\u043D\u043D\u044B\u0439",
+      favoriteFormation: "",
+      reputation: 0,
+      temperament: "",
       quote: ""
     };
   }
@@ -29827,6 +29843,7 @@ var pubPlayer = (p, refComp: any = null, includePortrait = false) => {
     news: includePortrait ? (p.news || "") : "",
     realClub: p.realClub || "",
     verified: !!p.verified,
+    portraitNotFound: !!p.portraitNotFound,
     out: p.out,
     banLeft: p.banLeft || 0,
     banByComp,
@@ -36663,15 +36680,15 @@ function ensureTeamHeadStaff(tid: string) {
     name: cur.name,
     role: "head",
     roleTitle: STAFF_ROLES.head?.title || "Главный тренер",
-    specialty: cur.tactic || cur.styleTitle || STAFF_ROLES.head?.desc || "",
+    specialty: cur.tactic || cur.styleTitle || "",
     bio: cur.styleDesc || "",
-    age: Number(cur.age) || 45,
-    nationality: cur.nationality || "Россия",
-    style: cur.style || "possession",
-    styleTitle: cur.styleTitle || cur.tactic || "Сбалансированный стиль",
-    favoriteFormation: cur.favoriteFormation || cur.formation || "4-3-3",
-    reputation: cur.reputation || 75,
-    temperament: cur.temperament || "Уравновешенный",
+    age: Number(cur.age) > 0 ? Number(cur.age) : void 0,
+    nationality: cur.nationality || "",
+    style: cur.style || "",
+    styleTitle: cur.styleTitle || cur.tactic || "",
+    favoriteFormation: cur.favoriteFormation || cur.formation || "",
+    reputation: Number(cur.reputation) > 0 ? Number(cur.reputation) : void 0,
+    temperament: cur.temperament || "",
     quote: cur.quote || "",
     pending: false
   };
@@ -41867,7 +41884,7 @@ app.post("/api/admin/refresh", admin, async (req, res) => {
 function applyPortrait(p, c) {
   if (!c || c.found === false) return false;
   for (const k of ["style", "stats2y", "form", "character", "news"]) if (c[k]) p[k] = String(c[k]);
-  if (Array.isArray(c.achievements) && c.achievements.length) p.achievements = c.achievements.map((x) => String(x));
+  if (Array.isArray(c.achievements)) p.achievements = c.achievements.map((x) => String(x)).filter(Boolean);
   else if (typeof c.achievements === "string" && c.achievements.trim()) p.achievements = [c.achievements.trim()];
   if (c.realClub) p.realClub = String(c.realClub);
   if (c.pos) {
@@ -41879,82 +41896,35 @@ function applyPortrait(p, c) {
   }
   if (c.born && /^\d{4}(-\d{2}-\d{2})?$/.test(String(c.born).trim())) p.born = String(c.born).trim();
   if (c.nation && String(c.nation).trim()) p.nation = String(c.nation).trim();
+  if (c.playedForOtherNationalTeam !== void 0) p.playedForOtherNationalTeam = !!c.playedForOtherNationalTeam;
+  if (typeof c.otherNationalTeam === "string") p.otherNationalTeam = c.otherNationalTeam.trim();
   p.verified = true;
+  delete p.portraitNotFound;
   p.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
   return true;
 }
-function buildAnalyticalPlayerPortrait(p) {
-  const tm = p.teamId ? team(p.teamId) : null;
-  const clubName = p.realClub || tm?.name || "Клуб";
-  const pos = p.pos || "ЦП";
-  const age = p.age || (p.born && /^\d{4}/.test(p.born) ? (2026 - parseInt(p.born)) : 24);
-
-  let style = "";
-  if (pos === "ВР") {
-    style = "Прыгучий и надёжный вратарь на ленточке, уверенно командует обороной, играет на выходах и точно начинает атаки длинным вводом мяча.";
-  } else if (["ЦЗ", "ЛЗ", "ПЗ_DEF", "ЗЩ"].includes(pos) || pos.includes("З")) {
-    style = "Неуступчивый в единоборствах защитник, отлично читает траектории передач, силён на втором этаже и надёжен при подстраховке.";
-  } else if (["ЦП", "ОП", "АП", "ПЗ"].includes(pos) || pos.includes("П")) {
-    style = "Креативный мотор полузащиты, владеет культурой первого паса, видит свободные зоны и способен нанести плотный дальний удар.";
-  } else {
-    style = "Острый нападающий штрафной площади с голевым чутьём, хорошей дистанционной скоростью и поставленным ударом с обеих ног.";
-  }
-
-  const achievements = Array.isArray(p.achievements) && p.achievements.length
-    ? p.achievements
-    : [
-        `Выступает за клуб «${clubName}» в сезоне 2026/2027`,
-        `Воспитанник клубной системы, игрок основной обоймы`
-      ];
-
-  const stats2y = p.stats2y || (pos === "ВР" ? "30 матчей, 10 сухих матчей" : "34 матча, 8 результативных действий");
-  const form = p.form || "В стабильном игровом тонусе, тренируется с полной отдачей в общей группе";
-  const character = p.character || "Дисциплинированный командный боец с сильным спортивным характером";
-  const news = p.news || `Готовится к предстоящему туру в составе «${clubName}».`;
-
-  return {
-    found: true,
-    name: p.name,
-    pos: p.pos || pos,
-    altPositions: normalizeAltPositions(p.altPositions, p.pos || pos),
-    born: p.born || `${2026 - age}-05-15`,
-    nation: p.nation || "Россия",
-    playedForOtherNationalTeam: !!p.playedForOtherNationalTeam,
-    otherNationalTeam: p.otherNationalTeam || "",
-    realClub: clubName,
-    style,
-    achievements,
-    stats2y,
-    form,
-    character,
-    news
-  };
-}
 
 async function portraitBatch(list, strongGround = false) {
-  let updated = 0, notFound = 0;
-  if (hasLLM()) {
-    try {
-      const lines = list.map((p, i) => `${i + 1}. ${p.name} (${playerPosLabel(p) || "\u043F\u043E\u0437\u0438\u0446\u0438\u044F \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u0430"}${p.teamId ? `, \u043A\u043B\u0443\u0431 \u0432 \u0441\u0438\u043C\u0443\u043B\u044F\u0442\u043E\u0440\u0435: ${tn(p.teamId)}` : ""}${p.realClub ? `, \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043A\u043B\u0443\u0431: ${p.realClub}` : ""}${p.born ? `, \u0440\u043E\u0436\u0434\u0435\u043D\u0438\u0435: ${p.born}` : ""})`).join("; ");
-      const prompt = `\u0418\u0433\u0440\u043E\u043A\u0438: ${lines}.\n\u041F\u0440\u043E\u0432\u0435\u0440\u044C \u0438 \u0443\u043A\u0430\u0436\u0438 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u043E\u0441\u043D\u043E\u0432\u043D\u0443\u044E \u043F\u043E\u0437\u0438\u0446\u0438\u044E (pos), \u0434\u043E 2 \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445 \u043F\u043E\u0437\u0438\u0446\u0438\u0439 (altPositions), \u0434\u0430\u0442\u0443 \u0440\u043E\u0436\u0434\u0435\u043D\u0438\u044F (born) \u0438 \u0433\u0440\u0430\u0436\u0434\u0430\u043D\u0441\u0442\u0432\u043E (nation) \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0433\u0440\u043E\u043A\u0430 \u2014 \u0441\u0432\u0435\u0440\u044F\u0439 \u0441 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0434\u0430\u043D\u043D\u044B\u043C\u0438, \u043D\u0435 \u043A\u043E\u043F\u0438\u0440\u0443\u0439 \u0438\u0445 \u0438\u0437 \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0438 \u0432 \u0441\u043A\u043E\u0431\u043A\u0430\u0445, \u0435\u0441\u043B\u0438 \u043E\u043D\u0438 \u043D\u0435\u0432\u0435\u0440\u043D\u044B. \u0421\u043E\u0441\u0442\u0430\u0432\u044C \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0439 \u0441\u043F\u043E\u0440\u0442\u0438\u0432\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442: \u0441\u0442\u0438\u043B\u044C \u0438\u0433\u0440\u044B (\u043B\u044E\u0431\u0438\u043C\u044B\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F, \u0441\u0438\u043B\u044C\u043D\u044B\u0435 \u0438 \u0441\u043B\u0430\u0431\u044B\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B), \u0433\u043B\u0430\u0432\u043D\u044B\u0435 \u0434\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u044F, \u0440\u0435\u0430\u043B\u044C\u043D\u0443\u044E \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443 \u0437\u0430 2 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0445 \u0441\u0435\u0437\u043E\u043D\u0430, \u0442\u0435\u043A\u0443\u0449\u0443\u044E \u0444\u043E\u0440\u043C\u0443, \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440/\u0442\u0435\u043C\u043F\u0435\u0440\u0430\u043C\u0435\u043D\u0442 \u043D\u0430 \u043F\u043E\u043B\u0435, \u0441\u043F\u043E\u0440\u0442\u0438\u0432\u043D\u044B\u0435 \u043D\u043E\u0432\u043E\u0441\u0442\u0438 \u0437\u0430 \u0433\u043E\u0434. \u0415\u0441\u043B\u0438 \u0438\u0433\u0440\u043E\u043A\u0430 \u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u043D\u043E \u043D\u0435 \u0437\u043D\u0430\u0435\u0448\u044C \u2014 \u0432\u0435\u0440\u043D\u0438 \u0434\u043B\u044F \u043D\u0435\u0433\u043E {"found":false}.`;
-      const grounded = strongGround ? provList()[0]?.n === "gemini" : !!db.settings.grounding && provList()[0]?.n === "gemini";
-      const r = await llmJSON(CARD_SYS, prompt, { task: "portrait", temp: 0.3, max: 8e3, grounded });
-      const cards = r.players || (r.found !== void 0 ? [r] : []);
-      list.forEach((p, i) => {
-        if (applyPortrait(p, cards[i])) updated++;
-        else {
-          applyPortrait(p, buildAnalyticalPlayerPortrait(p));
-          updated++;
-        }
-      });
-      return { updated, notFound: 0 };
-    } catch (e) {
-      console.log("[Portrait Fallback] LLM unavailable, using analytical generator");
-    }
+  if (!hasLLM()) {
+    throw new Error("\u041D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u043A\u043B\u044E\u0447 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438 \u2014 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0441\u043E\u0437\u0434\u0430\u043D");
   }
-  list.forEach((p) => {
-    if (applyPortrait(p, buildAnalyticalPlayerPortrait(p))) updated++;
-    else notFound++;
+  let updated = 0, notFound = 0;
+  const lines = list.map((p, i) => `${i + 1}. ${p.name} (${playerPosLabel(p) || "\u043F\u043E\u0437\u0438\u0446\u0438\u044F \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u0430"}${p.teamId ? `, \u043A\u043B\u0443\u0431 \u0432 \u0441\u0438\u043C\u0443\u043B\u044F\u0442\u043E\u0440\u0435: ${tn(p.teamId)}` : ""}${p.realClub ? `, \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043A\u043B\u0443\u0431: ${p.realClub}` : ""}${p.born ? `, \u0440\u043E\u0436\u0434\u0435\u043D\u0438\u0435: ${p.born}` : ""})`).join("; ");
+  const prompt = `\u0418\u0433\u0440\u043E\u043A\u0438: ${lines}.\n\u041F\u0440\u043E\u0432\u0435\u0440\u044C \u0438 \u0443\u043A\u0430\u0436\u0438 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u043E\u0441\u043D\u043E\u0432\u043D\u0443\u044E \u043F\u043E\u0437\u0438\u0446\u0438\u044E (pos), \u0434\u043E 2 \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445 \u043F\u043E\u0437\u0438\u0446\u0438\u0439 (altPositions), \u0434\u0430\u0442\u0443 \u0440\u043E\u0436\u0434\u0435\u043D\u0438\u044F (born) \u0438 \u0433\u0440\u0430\u0436\u0434\u0430\u043D\u0441\u0442\u0432\u043E (nation) \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0433\u0440\u043E\u043A\u0430 \u2014 \u0441\u0432\u0435\u0440\u044F\u0439 \u0441 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0434\u0430\u043D\u043D\u044B\u043C\u0438, \u043D\u0435 \u043A\u043E\u043F\u0438\u0440\u0443\u0439 \u0438\u0445 \u0438\u0437 \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0438 \u0432 \u0441\u043A\u043E\u0431\u043A\u0430\u0445, \u0435\u0441\u043B\u0438 \u043E\u043D\u0438 \u043D\u0435\u0432\u0435\u0440\u043D\u044B. \u0421\u043E\u0441\u0442\u0430\u0432\u044C \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0447\u0435\u0441\u0442\u043D\u044B\u0439 \u0441\u043A\u0430\u0443\u0442\u0441\u043A\u0438\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 \u0431\u0435\u0437 \u043F\u0440\u0438\u043A\u0440\u0430\u0441: \u0441\u0442\u0438\u043B\u044C \u0438\u0433\u0440\u044B (\u043F\u043B\u044E\u0441\u044B \u0438 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u043B\u0430\u0431\u043E\u0441\u0442\u0438/\u043E\u0448\u0438\u0431\u043A\u0438), \u0442\u043E\u043B\u044C\u043A\u043E \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u043E\u0441\u0442\u0438\u0436\u0435\u043D\u0438\u044F (\u0438\u043B\u0438 [] \u0435\u0441\u043B\u0438 \u0438\u0445 \u043D\u0435\u0442), \u0440\u0435\u0430\u043B\u044C\u043D\u0443\u044E \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443 \u0437\u0430 2 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0445 \u0441\u0435\u0437\u043E\u043D\u0430 (\u0432\u043A\u043B\u044E\u0447\u0430\u044F \u0437\u0430\u043F\u0430\u0441/\u0441\u043F\u0430\u0434), \u0442\u0435\u043A\u0443\u0449\u0443\u044E \u0444\u043E\u0440\u043C\u0443, \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440/\u0434\u0438\u0441\u0446\u0438\u043F\u043B\u0438\u043D\u0443 \u043D\u0430 \u043F\u043E\u043B\u0435 (\u0432 \u0442.\u0447. \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438, \u0432\u0441\u043F\u044B\u043B\u044C\u0447\u0438\u0432\u043E\u0441\u0442\u044C, \u043D\u0435\u0441\u0442\u0430\u0431\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C), \u0441\u043F\u043E\u0440\u0442\u0438\u0432\u043D\u044B\u0435 \u043D\u043E\u0432\u043E\u0441\u0442\u0438 \u0437\u0430 \u0433\u043E\u0434. \u0415\u0441\u043B\u0438 \u0438\u0433\u0440\u043E\u043A\u0430 \u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u043D\u043E \u043D\u0435 \u0437\u043D\u0430\u0435\u0448\u044C \u2014 \u0432\u0435\u0440\u043D\u0438 \u0434\u043B\u044F \u043D\u0435\u0433\u043E {"found":false} \u0438 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0432\u044B\u0434\u0443\u043C\u044B\u0432\u0430\u0439.`;
+  const grounded = strongGround ? provList()[0]?.n === "gemini" : !!db.settings.grounding && provList()[0]?.n === "gemini";
+  const r = await llmJSON(CARD_SYS, prompt, { task: "portrait", temp: 0.3, max: 8e3, grounded });
+  const cards = Array.isArray(r?.players) ? r.players : (r?.found !== void 0 ? [r] : []);
+  list.forEach((p, i) => {
+    const byIdx = cards[i];
+    const card = (cards.length === list.length && byIdx)
+      ? byIdx
+      : (cards.find((x) => x && x.name && norm(x.name) === norm(p.name)) || byIdx);
+    if (applyPortrait(p, card)) {
+      updated++;
+    } else {
+      p.portraitNotFound = true;
+      notFound++;
+    }
   });
   return { updated, notFound };
 }
@@ -41962,15 +41932,16 @@ async function portraitBatch(list, strongGround = false) {
 app.post("/api/admin/player/portrait", admin, async (req, res) => {
   const p = player(req.body.playerId);
   if (!p) return fail(res, "\u0418\u0433\u0440\u043E\u043A \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D");
+  if (!hasLLM()) return fail(res, "\u041D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u043A\u043B\u044E\u0447 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438 \u2014 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0441\u043E\u0437\u0434\u0430\u043D");
   try {
     const r = await portraitBatch([p], true);
     save();
+    if (!r.updated) {
+      return fail(res, "\u0418\u0433\u0440\u043E\u043A \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D \u0432 \u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445 \u2014 \u0437\u0430\u0433\u043B\u0443\u0448\u043A\u0430 \u043D\u0435 \u0441\u043E\u0437\u0434\u0430\u0432\u0430\u043B\u0430\u0441\u044C, \u0437\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u0435 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0432\u0440\u0443\u0447\u043D\u0443\u044E", 404);
+    }
     res.json({ ok: 1, player: pubPlayer(p, null, true) });
   } catch (e) {
-    console.log("[Portrait Fallback] player/portrait falling back to analytical generator");
-    applyPortrait(p, buildAnalyticalPlayerPortrait(p));
-    save();
-    res.json({ ok: 1, player: pubPlayer(p, null, true), fallback: true });
+    return fail(res, "\u041E\u0448\u0438\u0431\u043A\u0430 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u0430: " + (e?.message || e));
   }
 });
 var portraitJob = { running: false, cancel: false, total: 0, done: 0, updated: 0, notFound: 0, failed: 0, error: "", scope: "", startedAt: 0, finishedAt: 0 };
@@ -43297,40 +43268,40 @@ app.post("/api/admin/referee/evaluate-match-ai", admin, async (req, res) => {
 app.post("/api/admin/referees/portfolios-all", admin, async (req, res) => {
   const refs = db.referees || [];
   const assts = db.assistants || [];
-  if (hasLLM()) {
-    try {
-      const refNames = refs.map((r) => `${r.name} (${r.role || "\u0413\u043B\u0430\u0432\u043D\u044B\u0439"}, ${r.city}, ${r.varRole || "\u0431\u0435\u0437 \u0412\u0410\u0420"})`).join("; ");
-      const rPrompt = `\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0435 \u043F\u0440\u043E\u0444\u0435\u0441\u0441\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u044B \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0437 \u044D\u0442\u0438\u0445 \u0440\u043E\u0441\u0441\u0438\u0439\u0441\u043A\u0438\u0445 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u044B\u0445 \u0430\u0440\u0431\u0438\u0442\u0440\u043E\u0432: ${refNames}.
-\u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0443\u043A\u0430\u0436\u0438: \u043A\u0430\u043A \u0441\u0443\u0434\u0438\u0442 \u0432 \u043F\u043E\u043B\u0435, \u043C\u0430\u043D\u0435\u0440\u0443 \u043E\u0431\u0449\u0435\u043D\u0438\u044F, \u0441\u0442\u0440\u043E\u0433\u043E\u0441\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0430 \u0412\u0410\u0420 \u0438 \u0410\u0412\u0410\u0420, \u0438\u0437\u0432\u0435\u0441\u0442\u043D\u044B\u0435 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u043C\u0430\u0442\u0447\u0438.
-\u041E\u0442\u0432\u0435\u0442\u044C \u0441\u0442\u0440\u043E\u0433\u043E \u0432 JSON: { "items": [ { "name": "\u0418\u043C\u044F \u0424\u0430\u043C\u0438\u043B\u0438\u044F", "bio": "\u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 3-4 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F" } ] }`;
-      const rRes = await llmJSON("\u0422\u044B \u2014 \u044D\u043A\u0441\u043F\u0435\u0440\u0442 \u043F\u043E \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u0443 \u0420\u041F\u041B.", rPrompt, { temp: 0.4, max: 6e3 });
-      for (const item of rRes.items || []) {
-        const found = refs.find((x) => x.name.toLowerCase() === String(item.name || "").toLowerCase());
-        if (found && item.bio) found.bio = String(item.bio);
+  if (!hasLLM()) return fail(res, "\u041D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u043A\u043B\u044E\u0447 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438 \u0434\u043B\u044F \u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u043E\u0432");
+  try {
+    const grounded = !!db.settings.grounding && provList()[0]?.n === "gemini";
+    const refNames = refs.map((r) => `${r.name} (${r.role || "\u0413\u043B\u0430\u0432\u043D\u044B\u0439"}, ${r.city}, ${r.varRole || "\u0431\u0435\u0437 \u0412\u0410\u0420"})`).join("; ");
+    const rPrompt = `\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u0447\u0435\u0441\u0442\u043D\u044B\u0435, \u043E\u0431\u044A\u0435\u043A\u0442\u0438\u0432\u043D\u044B\u0435 \u043F\u0440\u043E\u0444\u0435\u0441\u0441\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u044B \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0437 \u044D\u0442\u0438\u0445 \u0440\u043E\u0441\u0441\u0438\u0439\u0441\u043A\u0438\u0445 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u044B\u0445 \u0430\u0440\u0431\u0438\u0442\u0440\u043E\u0432 \u043D\u0430 \u043E\u0441\u043D\u043E\u0432\u0435 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u0444\u0430\u043A\u0442\u043E\u0432: ${refNames}.
+\u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0443\u043A\u0430\u0436\u0438: \u043A\u0430\u043A \u0441\u0443\u0434\u0438\u0442 \u0432 \u043F\u043E\u043B\u0435, \u043C\u0430\u043D\u0435\u0440\u0443 \u043E\u0431\u0449\u0435\u043D\u0438\u044F, \u0441\u0442\u0440\u043E\u0433\u043E\u0441\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0430 \u0412\u0410\u0420 \u0438 \u0410\u0412\u0410\u0420, \u0438\u0437\u0432\u0435\u0441\u0442\u043D\u044B\u0435 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u043C\u0430\u0442\u0447\u0438, \u0430 \u0442\u0430\u043A\u0436\u0435 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u043B\u0430\u0431\u044B\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B, \u0440\u0435\u0437\u043E\u043D\u0430\u043D\u0441\u043D\u044B\u0435 \u043E\u0448\u0438\u0431\u043A\u0438 \u0438\u043B\u0438 \u043F\u043E\u0442\u0435\u0440\u0438 \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044F \u0431\u0435\u0437 \u043F\u0440\u0438\u043A\u0440\u0430\u0441. \u0415\u0441\u043B\u0438 \u0441\u0443\u0434\u044C\u044E \u043D\u0435 \u0437\u043D\u0430\u0435\u0448\u044C \u2014 \u043F\u0440\u043E\u043F\u0443\u0441\u0442\u0438 \u0438\u043B\u0438 \u0432\u0435\u0440\u043D\u0438 bio:"".
+\u041E\u0442\u0432\u0435\u0442\u044C \u0441\u0442\u0440\u043E\u0433\u043E \u0432 JSON: { "items": [ { "name": "\u0418\u043C\u044F \u0424\u0430\u043C\u0438\u043B\u0438\u044F", "bio": "\u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0439 \u043E\u0431\u044A\u0435\u043A\u0442\u0438\u0432\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 3-4 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F" } ] }`;
+    const rRes = await llmJSON("\u0422\u044B \u2014 \u044D\u043A\u0441\u043F\u0435\u0440\u0442 \u043F\u043E \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u0443 \u0420\u041F\u041B. \u041D\u0435 \u0432\u044B\u0434\u0443\u043C\u044B\u0432\u0430\u0439 \u0438 \u043D\u0435 \u043F\u0440\u0438\u043A\u0440\u0430\u0448\u0438\u0432\u0430\u0439.", rPrompt, { temp: 0.3, max: 6e3, grounded });
+    let updatedCount = 0;
+    for (const item of rRes.items || []) {
+      const found = refs.find((x) => x.name.toLowerCase() === String(item.name || "").toLowerCase());
+      if (found && String(item.bio || "").trim()) {
+        found.bio = String(item.bio).trim();
+        updatedCount++;
       }
-      const asstNames = assts.map((a) => a.name).join(", ");
-      const aPrompt = `\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0435 \u043F\u0440\u043E\u0444\u0435\u0441\u0441\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u044B \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0437 \u044D\u0442\u0438\u0445 30 \u043F\u043E\u043C\u043E\u0449\u043D\u0438\u043A\u043E\u0432 \u0441\u0443\u0434\u044C\u0438 (\u043B\u0430\u0439\u043D\u043E\u0432) \u0420\u041F\u041B: ${asstNames}.
-\u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0443\u043A\u0430\u0436\u0438: \u043A\u0430\u043A \u0441\u0443\u0434\u0438\u0442 \u043D\u0430 \u043B\u0438\u043D\u0438\u0438, \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F \u043E\u0444\u0441\u0430\u0439\u0434\u043E\u0432, \u043C\u0430\u043D\u0435\u0440\u0443 \u0440\u0430\u0431\u043E\u0442\u044B \u0438 \u0441 \u043A\u0435\u043C \u0438\u0437 \u0433\u043B\u0430\u0432\u043D\u044B\u0445 \u0430\u0440\u0431\u0438\u0442\u0440\u043E\u0432 \u0420\u041F\u041B \u043B\u0443\u0447\u0448\u0435 \u0432\u0441\u0435\u0433\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0432 \u0431\u0440\u0438\u0433\u0430\u0434\u0435.
-\u041E\u0442\u0432\u0435\u0442\u044C \u0441\u0442\u0440\u043E\u0433\u043E \u0432 JSON: { "items": [ { "name": "\u0418\u043C\u044F \u0424\u0430\u043C\u0438\u043B\u0438\u044F", "bio": "\u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 2-3 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F" } ] }`;
-      const aRes = await llmJSON("\u0422\u044B \u2014 \u044D\u043A\u0441\u043F\u0435\u0440\u0442 \u043F\u043E \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u0443 \u0420\u041F\u041B.", aPrompt, { temp: 0.4, max: 6e3 });
-      for (const item of aRes.items || []) {
-        const found = assts.find((x) => x.name.toLowerCase() === String(item.name || "").toLowerCase());
-        if (found && item.bio) found.bio = String(item.bio);
-      }
-      save();
-      return res.json({ ok: 1, count: refs.length + assts.length });
-    } catch (e) {
-      console.error("portfolios-all:", e.message);
     }
+    const asstNames = assts.map((a) => a.name).join(", ");
+    const aPrompt = `\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u043E\u0431\u044A\u0435\u043A\u0442\u0438\u0432\u043D\u044B\u0435 \u043F\u0440\u043E\u0444\u0435\u0441\u0441\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u044B \u0434\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0438\u0437 \u044D\u0442\u0438\u0445 \u043F\u043E\u043C\u043E\u0449\u043D\u0438\u043A\u043E\u0432 \u0441\u0443\u0434\u044C\u0438 (\u043B\u0430\u0439\u043D\u043E\u0432) \u0420\u041F\u041B: ${asstNames}.
+\u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0443\u043A\u0430\u0436\u0438 \u0440\u0435\u0430\u043B\u044C\u043D\u0443\u044E \u0440\u0430\u0431\u043E\u0442\u0443 \u043D\u0430 \u043B\u0438\u043D\u0438\u0438, \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u043E\u0444\u0441\u0430\u0439\u0434\u043E\u0432 (\u0432\u043A\u043B\u044E\u0447\u0430\u044F \u043E\u0448\u0438\u0431\u043A\u0438, \u0435\u0441\u043B\u0438 \u0431\u044B\u043B\u0438), \u043C\u0430\u043D\u0435\u0440\u0443 \u0440\u0430\u0431\u043E\u0442\u044B. \u0415\u0441\u043B\u0438 \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430 \u043D\u0435 \u0437\u043D\u0430\u0435\u0448\u044C \u2014 \u0432\u0435\u0440\u043D\u0438 bio:"".
+\u041E\u0442\u0432\u0435\u0442\u044C \u0441\u0442\u0440\u043E\u0433\u043E \u0432 JSON: { "items": [ { "name": "\u0418\u043C\u044F \u0424\u0430\u043C\u0438\u043B\u0438\u044F", "bio": "\u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 2-3 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F" } ] }`;
+    const aRes = await llmJSON("\u0422\u044B \u2014 \u044D\u043A\u0441\u043F\u0435\u0440\u0442 \u043F\u043E \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u0443 \u0420\u041F\u041B. \u041D\u0435 \u0432\u044B\u0434\u0443\u043C\u044B\u0432\u0430\u0439.", aPrompt, { temp: 0.3, max: 6e3, grounded });
+    for (const item of aRes.items || []) {
+      const found = assts.find((x) => x.name.toLowerCase() === String(item.name || "").toLowerCase());
+      if (found && String(item.bio || "").trim()) {
+        found.bio = String(item.bio).trim();
+        updatedCount++;
+      }
+    }
+    save();
+    return res.json({ ok: 1, count: updatedCount });
+  } catch (e) {
+    console.error("portfolios-all:", e.message);
+    return fail(res, "\u041E\u0448\u0438\u0431\u043A\u0430 \u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u0438 \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u043E\u0432: " + e.message);
   }
-  for (const r of refs) {
-    r.bio = `${r.name} (${r.city}) \u2014 ${r.role || "\u0433\u043B\u0430\u0432\u043D\u044B\u0439 \u0430\u0440\u0431\u0438\u0442\u0440"}. ${r.varRole ? "\u0410\u043A\u0442\u0438\u0432\u043D\u043E \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043D\u0430 \u0412\u0410\u0420 \u0438 \u0410\u0412\u0410\u0420, \u043E\u043F\u0435\u0440\u0430\u0442\u0438\u0432\u043D\u043E \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442 \u043A\u043B\u044E\u0447\u0435\u0432\u044B\u0435 \u044D\u043F\u0438\u0437\u043E\u0434\u044B \u0432 \u0448\u0442\u0440\u0430\u0444\u043D\u043E\u0439." : "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0437\u0438\u0440\u0443\u0435\u0442\u0441\u044F \u043D\u0430 \u0440\u0430\u0431\u043E\u0442\u0435 \u0432 \u043F\u043E\u043B\u0435."}`;
-  }
-  for (const a of assts) {
-    a.bio = `${a.name} \u2014 \u043A\u0432\u0430\u043B\u0438\u0444\u0438\u0446\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u043F\u043E\u043C\u043E\u0449\u043D\u0438\u043A \u0441\u0443\u0434\u044C\u0438 \u0420\u041F\u041B. \u041E\u0442\u043B\u0438\u0447\u0430\u0435\u0442\u0441\u044F \u0432\u044B\u0441\u043E\u043A\u043E\u0439 \u043A\u043E\u043D\u0446\u0435\u043D\u0442\u0440\u0430\u0446\u0438\u0435\u0439 \u043F\u0440\u0438 \u0444\u0438\u043A\u0441\u0430\u0446\u0438\u0438 \u043E\u0444\u0441\u0430\u0439\u0434\u043E\u0432 \u0438 \u0447\u0451\u0442\u043A\u0438\u043C \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C \u0441 \u0433\u043B\u0430\u0432\u043D\u044B\u043C \u0430\u0440\u0431\u0438\u0442\u0440\u043E\u043C.`;
-  }
-  save();
-  res.json({ ok: 1, count: refs.length + assts.length });
 });
 app.get("/api/admin/referee/:id/details", admin, async (req, res) => {
   reconcileRefereeStats();
@@ -43957,7 +43928,7 @@ app.post("/api/admin/referee/portfolio", admin, async (req, res) => {
   if (!r) return fail(res, "\u0421\u0443\u0434\u044C\u044F \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D");
   if (hasLLM()) {
     try {
-      const sys = "\u0422\u044B \u2014 \u043E\u043F\u044B\u0442\u043D\u044B\u0439 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u044B\u0439 \u0430\u043D\u0430\u043B\u0438\u0442\u0438\u043A \u0438 \u0438\u043D\u0441\u043F\u0435\u043A\u0442\u043E\u0440 \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u0430 \u0420\u0424\u0421. \u041F\u0438\u0448\u0438 \u0440\u0430\u0437\u0432\u0451\u0440\u043D\u0443\u0442\u043E, \u0436\u0438\u0432\u044B\u043C \u043F\u0440\u043E\u0444\u0435\u0441\u0441\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u043C \u044F\u0437\u044B\u043A\u043E\u043C, \u0431\u0435\u0437 \u043A\u0430\u043D\u0446\u0435\u043B\u044F\u0440\u0438\u0442\u0430 \u0438 \u0431\u0430\u043D\u0430\u043B\u044C\u043D\u044B\u0445 \u044F\u0440\u043B\u044B\u043A\u043E\u0432 \u0432\u0440\u043E\u0434\u0435 \xAB\u0441\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\xBB \u0438\u043B\u0438 \xAB\u0440\u043E\u0432\u043D\u043E\u0435 \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u043E\xBB.";
+      const sys = "\u0422\u044B \u2014 \u043E\u043F\u044B\u0442\u043D\u044B\u0439, \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u043E \u043E\u0431\u044A\u0435\u043A\u0442\u0438\u0432\u043D\u044B\u0439 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u044B\u0439 \u0430\u043D\u0430\u043B\u0438\u0442\u0438\u043A \u0438 \u0438\u043D\u0441\u043F\u0435\u043A\u0442\u043E\u0440 \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u0430 \u0420\u0424\u0421. \u041F\u0438\u0448\u0438 \u0440\u0430\u0437\u0432\u0451\u0440\u043D\u0443\u0442\u043E, \u0436\u0438\u0432\u044B\u043C \u043F\u0440\u043E\u0444\u0435\u0441\u0441\u0438\u043E\u043D\u0430\u043B\u044C\u043D\u044B\u043C \u044F\u0437\u044B\u043A\u043E\u043C, \u0431\u0435\u0437 \u043A\u0430\u043D\u0446\u0435\u043B\u044F\u0440\u0438\u0442\u0430 \u0438 \u0431\u0430\u043D\u0430\u043B\u044C\u043D\u044B\u0445 \u044F\u0440\u043B\u044B\u043A\u043E\u0432 \u0432\u0440\u043E\u0434\u0435 \xAB\u0441\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439\xBB \u0438\u043B\u0438 \xAB\u0440\u043E\u0432\u043D\u043E\u0435 \u0441\u0443\u0434\u0435\u0439\u0441\u0442\u0432\u043E\xBB. \u041E\u0441\u0432\u0435\u0449\u0430\u0439 \u043A\u0430\u043A \u0441\u0438\u043B\u044C\u043D\u044B\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B, \u0442\u0430\u043A \u0438 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u043E\u0448\u0438\u0431\u043A\u0438, \u0441\u043A\u0430\u043D\u0434\u0430\u043B\u044B, \u043E\u0442\u0441\u0442\u0440\u0430\u043D\u0435\u043D\u0438\u044F \u0438 \u0441\u043B\u0430\u0431\u043E\u0441\u0442\u0438 \u0431\u0435\u0437 \u043F\u0440\u0438\u043A\u0440\u0430\u0441.";
       const prompt = `\u041D\u0430\u0439\u0434\u0438 \u0432 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0435 \u0440\u0435\u0430\u043B\u044C\u043D\u0443\u044E \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E \u043E \u0440\u043E\u0441\u0441\u0438\u0439\u0441\u043A\u043E\u043C \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u043E\u043C \u0430\u0440\u0431\u0438\u0442\u0440\u0435: ${r.name} (\u0433\u043E\u0440\u043E\u0434: ${r.city}, \u043B\u0438\u0433\u0438: ${(r.leagues || []).join(", ").toUpperCase()}).
 \u041F\u0440\u0435\u0434\u0441\u0442\u0430\u0432\u044C \u044D\u0442\u043E\u0433\u043E \u0430\u0440\u0431\u0438\u0442\u0440\u0430 \u0442\u0430\u043A, \u043A\u0430\u043A \u0431\u0443\u0434\u0442\u043E \u0442\u044B \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u043E \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0448\u044C \u043E \u043D\u0451\u043C \u0442\u0440\u0435\u043D\u0435\u0440\u0443 \u0438\u043B\u0438 \u0441\u043F\u043E\u0440\u0442\u0438\u0432\u043D\u043E\u043C\u0443 \u0434\u0438\u0440\u0435\u043A\u0442\u043E\u0440\u0443 \u043F\u0435\u0440\u0435\u0434 \u0432\u0430\u0436\u043D\u044B\u043C \u043C\u0430\u0442\u0447\u0435\u043C.
 \u041D\u0430\u043F\u0438\u0448\u0438 \u0431\u043E\u043B\u044C\u0448\u043E\u0439, \u043E\u0441\u043C\u044B\u0441\u043B\u0435\u043D\u043D\u044B\u0439 \u0438 \u043B\u043E\u0433\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0440\u0430\u0441\u0441\u043A\u0430\u0437 (\u043D\u0435 \u043C\u0435\u043D\u0435\u0435 15 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0445 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439!) \u043E \u0442\u043E\u043C, \u043A\u0442\u043E \u044D\u0442\u043E\u0442 \u0441\u0443\u0434\u044C\u044F \u0438 \u043A\u0430\u043A \u0438\u043C\u0435\u043D\u043D\u043E \u043E\u043D \u0441\u0443\u0434\u0438\u0442 \u0432 \u0440\u0435\u0430\u043B\u044C\u043D\u043E\u0439 \u0436\u0438\u0437\u043D\u0438:
@@ -44436,7 +44407,7 @@ app.post("/api/club/staff/set", needClub, (req, res) => {
     verified: false,
     favoriteFormation: role === "head" ? "4-3-3" : void 0,
     style: role === "head" ? "possession" : void 0,
-    styleTitle: role === "head" ? "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0441\u0442\u0438\u043B\u044C" : void 0,
+    styleTitle: role === "head" ? "" : void 0,
     appointedAt: nowIso,
     updatedAt: nowIso
   };
@@ -44527,7 +44498,7 @@ app.post("/api/admin/coach-request/respond", admin, (req, res) => {
       verified: false,
       favoriteFormation: role === "head" ? "4-3-3" : void 0,
       style: role === "head" ? "possession" : void 0,
-      styleTitle: role === "head" ? "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0441\u0442\u0438\u043B\u044C" : void 0,
+      styleTitle: role === "head" ? "" : void 0,
       appointedAt: now,
       updatedAt: now
     };
@@ -44817,9 +44788,6 @@ function executeStaffOfferIfApproved(o) {
   if (targetRole === "head") {
     delete buyer.coachVacant;
     if (db.coaches && !Array.isArray(db.coaches) && db.coaches[o.to]) delete db.coaches[o.to];
-    m.style ||= "possession";
-    m.styleTitle ||= "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0441\u0442\u0438\u043B\u044C";
-    m.favoriteFormation ||= "4-3-3";
   }
   m.updatedAt = nowIso;
   if (euros > 0) {
@@ -44919,129 +44887,112 @@ app.post("/api/admin/staff-offer/respond", admin, (req, res) => {
   save();
   res.json({ ok: 1, rejected: true, message: "\u0417\u0430\u044F\u0432\u043A\u0430 \u043E\u0442\u043A\u043B\u043E\u043D\u0435\u043D\u0430" });
 });
-var STAFF_SYS = `\u0422\u044B \u2014 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u044B\u0439 \u0430\u043D\u0430\u043B\u0438\u0442\u0438\u043A \u0434\u043B\u044F \u0441\u0438\u043C\u0443\u043B\u044F\u0442\u043E\u0440\u0430. \u041F\u043E \u0424\u0418\u041E, \u0434\u043E\u043B\u0436\u043D\u043E\u0441\u0442\u0438 \u0438 \u043A\u0440\u0430\u0442\u043A\u043E\u0439 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u0438 \u043E\u0442 \u043A\u043B\u0443\u0431\u0430 \u0432\u0435\u0440\u043D\u0438 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0430 \u0442\u0440\u0435\u043D\u0435\u0440\u0441\u043A\u043E\u0433\u043E \u0448\u0442\u0430\u0431\u0430 \u0432 JSON. \u0415\u0441\u043B\u0438 \u044D\u0442\u043E \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u0438\u0437\u0432\u0435\u0441\u0442\u043D\u044B\u0439 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442 \u2014 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439 \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043E\u0441\u0442\u043E\u0432\u0435\u0440\u043D\u044B\u0435 \u0444\u0430\u043A\u0442\u044B. \u0415\u0441\u043B\u0438 \u0442\u0430\u043A\u043E\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430 \u043D\u0435 \u0437\u043D\u0430\u0435\u0448\u044C \u2014 \u043D\u0435 \u0432\u044B\u0434\u0443\u043C\u044B\u0432\u0430\u0439 \u0440\u0435\u0433\u0430\u043B\u0438\u0438, \u043A\u043B\u0443\u0431\u044B \u0438 \u0442\u0438\u0442\u0443\u043B\u044B: \u043E\u043F\u0438\u0440\u0430\u0439\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u043A\u0440\u0430\u0442\u043A\u0443\u044E \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E \u043A\u043B\u0443\u0431\u0430 \u0438 \u0441\u043E\u0441\u0442\u0430\u0432\u044C \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 (found=false). \u041D\u0435 \u043F\u0438\u0448\u0438 \u043E \u043B\u0438\u0447\u043D\u043E\u0439 \u0436\u0438\u0437\u043D\u0438, \u0437\u0434\u043E\u0440\u043E\u0432\u044C\u0435, \u0441\u043A\u0430\u043D\u0434\u0430\u043B\u0430\u0445. \u0424\u043E\u0440\u043C\u0430\u0442: {"found":true,"name":"\u0424\u0418\u041E \u043F\u043E-\u0440\u0443\u0441\u0441\u043A\u0438","age":\u0447\u0438\u0441\u043B\u043E,"nationality":"\u0441\u0442\u0440\u0430\u043D\u0430","specialty":"1 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u0438","bio":"2-4 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F: \u043A\u0430\u0440\u044C\u0435\u0440\u0430, \u043E\u043F\u044B\u0442, \u043F\u043E\u0434\u0445\u043E\u0434 \u043A \u0440\u0430\u0431\u043E\u0442\u0435","style":"\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0433\u043B\u0430\u0432\u043D\u043E\u0433\u043E \u0442\u0440\u0435\u043D\u0435\u0440\u0430, \u043E\u0434\u043D\u043E \u0438\u0437: possession, press, counter, attack, bus","styleTitle":"\u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0441\u0442\u0438\u043B\u044F (\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0433\u043B\u0430\u0432\u043D\u043E\u0433\u043E \u0442\u0440\u0435\u043D\u0435\u0440\u0430)","favoriteFormation":"\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 4-3-3 (\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0433\u043B\u0430\u0432\u043D\u043E\u0433\u043E \u0442\u0440\u0435\u043D\u0435\u0440\u0430)","reputation":\u0447\u0438\u0441\u043B\u043E 50-95 (\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0433\u043B\u0430\u0432\u043D\u043E\u0433\u043E \u0442\u0440\u0435\u043D\u0435\u0440\u0430),"temperament":"1-3 \u0441\u043B\u043E\u0432\u0430 (\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0433\u043B\u0430\u0432\u043D\u043E\u0433\u043E \u0442\u0440\u0435\u043D\u0435\u0440\u0430)","quote":"\u0444\u0438\u0440\u043C\u0435\u043D\u043D\u0430\u044F \u0444\u0440\u0430\u0437\u0430 \u0432 \xAB\u0451\u043B\u043E\u0447\u043A\u0430\u0445\xBB (\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u0433\u043B\u0430\u0432\u043D\u043E\u0433\u043E \u0442\u0440\u0435\u043D\u0435\u0440\u0430)"}`;
+var STAFF_SYS = `Ты — предельно объективный и честный футбольный аналитик для симулятора. По ФИО и должности верни реальный портрет специалиста тренерского штаба в JSON.
+ГЛАВНЫЕ ПРАВИЛА:
+1. ТОЛЬКО РЕАЛЬНЫЕ ДАННЫЕ: используй строго достоверные факты о реальном тренере/специалисте. Если этого человека НЕ знаешь или не можешь надёжно подтвердить его реальную карьеру — верни СТРОГО {"found":false} и НЕ выдумывай клубы, титулы, возраст, цитаты или биографию!
+2. ВСЯ ПРАВДА БЕЗ ПРИКРАС: в реальности не все тренеры успешные и «уравновешенные»! Пиши честный разбор без однобокого позитива:
+   - Если у тренера были провалы, вылеты из лиг, быстрые отставки, серии без побед, застой или провальные отрезки в клубах — обязательно честно укажи это в bio!
+   - Если у него есть тактические слабости (упёртость в одну схему, неумение перестраивать игру заменами, скучный «автобус», хаос в обороне, слабая работа с молодёжью или звёздами, устаревшие методы) — прямо напиши об этом!
+   - Если у него сложный, конфликтный или вспыльчивый характер (конфликты с игроками, судьями, руководством, публичная резкость, дисквалификации, жёсткая диктатура или, наоборот, мягкотелость/пассивность на бровке) — честно отрази это и в temperament, и в bio!
+   - НЕ пиши про семью, частную жизнь и бытовые болезни — только футбол, профессиональная карьера, поведение у бровки и отношения внутри команды/клуба.
+3. РЕАЛИСТИЧНАЯ РЕПУТАЦИЯ (35–95): не завышай всем оценки до 75–85! Малоизвестным, начинающим или проваливавшимся в последних клубах тренерам ставь честно 35–60; крепким середнякам — 61–75; действительно титулованным/топовым специалистам — 76–95.
+Формат: {"found":true,"name":"ФИО по-русски","age":число,"nationality":"страна","specialty":"1 честное предложение о специализации и методах","bio":"2-4 честных предложения: реальная карьера (успехи И провалы/отставки), тактические плюсы и минусы, реальный характер работы и конфликты если были","style":"только для главного тренера, одно из: possession, press, counter, attack, bus","styleTitle":"короткое точное название стиля (только для главного тренера)","favoriteFormation":"например 4-3-3 (только для главного тренера)","reputation":число 35-95 (только для главного тренера),"temperament":"1-3 честных слова: например Вспыльчивый, Конфликтный, Упрямый, Жёсткий, Прагматичный, Спокойный, Пассивный (только для главного тренера)","quote":"реальная или характерная для него фраза в «ёлочках» (только для главного тренера)"}`;
 function applyStaffPortrait(m, c) {
-  if (!c || typeof c !== "object") return false;
-  const known = c.found !== false;
-  if (known && c.name && cleanStr(c.name, 80).length >= 3) m.name = cleanStr(c.name, 80);
+  if (!c || typeof c !== "object" || c.found === false) return false;
+  if (c.name && cleanStr(c.name, 80).length >= 3) m.name = cleanStr(c.name, 80);
   const a = Number(c.age);
-  if (known && a >= 25 && a <= 85) m.age = Math.round(a);
-  else if (!m.age) m.age = 45;
-  if (known && c.nationality) m.nationality = cleanStr(c.nationality, 40);
-  else if (!m.nationality) m.nationality = "\u0420\u043E\u0441\u0441\u0438\u044F";
-  m.specialty = cleanStr(c.specialty, 300) || m.specialty || (STAFF_ROLES[m.role]?.desc || "");
-  m.bio = cleanStr(c.bio, 1200) || m.brief || m.bio || "";
+  if (a >= 25 && a <= 85) m.age = Math.round(a);
+  if (c.nationality) m.nationality = cleanStr(c.nationality, 40);
+  if (c.specialty) m.specialty = cleanStr(c.specialty, 300);
+  if (c.bio) m.bio = cleanStr(c.bio, 1200);
   if (m.role === "head") {
     if (["possession", "press", "counter", "attack", "bus"].includes(c.style)) m.style = c.style;
     if (c.styleTitle) m.styleTitle = cleanStr(c.styleTitle, 80);
     if (/^\d(-\d){1,3}$/.test(String(c.favoriteFormation || "").trim())) m.favoriteFormation = String(c.favoriteFormation).trim();
     const r = Number(c.reputation);
-    if (r >= 50 && r <= 99) m.reputation = Math.round(r);
+    if (r >= 30 && r <= 99) m.reputation = Math.round(r);
     if (c.temperament) m.temperament = cleanStr(c.temperament, 60);
     if (c.quote) m.quote = cleanStr(c.quote, 200);
   }
   m.pending = false;
-  m.verified = known;
-  m.portraitAt = (/* @__PURE__ */ new Date()).toISOString();
-  m.updatedAt = m.portraitAt;
-  return true;
-}
-function buildAnalyticalStaffPortrait(m) {
-  const tm = m.teamId ? team(m.teamId) : null;
-  const clubName = tm?.name || "Клуб";
-  const roleMeta = STAFF_ROLES[m.role] || STAFF_ROLES.head;
-  m.nationality = m.nationality || "Россия";
-  m.age = m.age || 45;
-  m.specialty = m.specialty || roleMeta?.desc || "Организация тренировочного процесса";
-  m.bio = m.bio || `${m.name} входит в тренерский штаб команды «${clubName}». Отвечает за профессиональную подготовку команды.`;
-  if (m.role === "head") {
-    m.style = m.style || "possession";
-    m.styleTitle = m.styleTitle || "Сбалансированный и дисциплинированный футбол";
-    m.favoriteFormation = m.favoriteFormation || "4-3-3";
-    m.reputation = m.reputation || 70;
-    m.temperament = m.temperament || "Уравновешенный";
-    m.quote = m.quote || "«Только дисциплина, тактический порядок и самоотдача приносят победы».";
-  }
-  m.pending = false;
   m.verified = true;
+  delete m.portraitStatus;
   m.portraitAt = (/* @__PURE__ */ new Date()).toISOString();
   m.updatedAt = m.portraitAt;
   return true;
 }
 
 async function staffPortrait(m) {
-  if (hasLLM()) {
-    try {
-      const tm = team(m.teamId);
-      const meta = STAFF_ROLES[m.role] || {};
-      const prompt = `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442: ${m.name}. \u0414\u043E\u043B\u0436\u043D\u043E\u0441\u0442\u044C: ${meta.title || m.role}.${tm ? ` \u041A\u043B\u0443\u0431 \u0432 \u0441\u0438\u043C\u0443\u043B\u044F\u0442\u043E\u0440\u0435: ${tm.name}.` : ""}${m.nationality ? ` \u0413\u0440\u0430\u0436\u0434\u0430\u043D\u0441\u0442\u0432\u043E: ${m.nationality}.` : ""}${m.age ? ` \u0412\u043E\u0437\u0440\u0430\u0441\u0442: ${m.age}.` : ""}\n\u041A\u0440\u0430\u0442\u043A\u0430\u044F \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F \u043E\u0442 \u043A\u043B\u0443\u0431\u0430: ${m.brief || "\u2014 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430"}.\n\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u043F\u043E\u0440\u0442\u0440\u0435\u0442.`;
-      const grounded = provList()[0]?.n === "gemini";
-      const r = await llmJSON(STAFF_SYS, prompt, { task: "portrait", temp: 0.3, max: 2e3, grounded });
-      const applied = applyStaffPortrait(m, Array.isArray(r?.players) ? r.players[0] : r);
-      if (applied) return true;
-    } catch (e) {
-      console.log("[Portrait Fallback] staffPortrait falling back to analytical staff generator");
-    }
+  if (!hasLLM()) {
+    throw new Error("\u041D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u043A\u043B\u044E\u0447 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438 \u2014 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0441\u043E\u0437\u0434\u0430\u043D");
   }
-  return buildAnalyticalStaffPortrait(m);
+  const tm = team(m.teamId);
+  const meta = STAFF_ROLES[m.role] || {};
+  const prompt = `\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442: ${m.name}. \u0414\u043E\u043B\u0436\u043D\u043E\u0441\u0442\u044C: ${meta.title || m.role}.${tm ? ` \u041A\u043B\u0443\u0431 \u0432 \u0441\u0438\u043C\u0443\u043B\u044F\u0442\u043E\u0440\u0435: ${tm.name}.` : ""}${m.nationality ? ` \u0413\u0440\u0430\u0436\u0434\u0430\u043D\u0441\u0442\u0432\u043E: ${m.nationality}.` : ""}${m.age ? ` \u0412\u043E\u0437\u0440\u0430\u0441\u0442: ${m.age}.` : ""}\n\u041A\u0440\u0430\u0442\u043A\u0430\u044F \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F \u043E\u0442 \u043A\u043B\u0443\u0431\u0430: ${m.brief || "\u2014 \u043D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u0430"}.\n\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u0447\u0435\u0441\u0442\u043D\u044B\u0439 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 (\u0432\u043A\u043B\u044E\u0447\u0430\u044F \u0441\u043B\u0430\u0431\u044B\u0435 \u0441\u0442\u043E\u0440\u043E\u043D\u044B, \u043E\u0442\u0441\u0442\u0430\u0432\u043A\u0438, \u043F\u0440\u043E\u0432\u0430\u043B\u044B \u0438 \u043A\u043E\u043D\u0444\u043B\u0438\u043A\u0442\u044B, \u0435\u0441\u043B\u0438 \u043E\u043D\u0438 \u0431\u044B\u043B\u0438). \u0415\u0441\u043B\u0438 \u044D\u0442\u043E\u0433\u043E \u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430 \u043D\u0435 \u0437\u043D\u0430\u0435\u0448\u044C \u0432 \u0440\u0435\u0430\u043B\u044C\u043D\u043E\u043C \u0444\u0443\u0442\u0431\u043E\u043B\u0435 \u2014 \u0432\u0435\u0440\u043D\u0438 \u0441\u0442\u0440\u043E\u0433\u043E {"found":false}.`;
+  const grounded = provList()[0]?.n === "gemini";
+  const r = await llmJSON(STAFF_SYS, prompt, { task: "portrait", temp: 0.3, max: 2e3, grounded });
+  const card = Array.isArray(r?.players) ? r.players[0] : r;
+  const applied = applyStaffPortrait(m, card);
+  if (!applied) return { ok: false, notFound: true };
+  return { ok: true };
 }
 
 app.post("/api/admin/staff/portrait", admin, async (req, res) => {
   const m = (db.staff || []).find((x) => x.id === req.body.id);
   if (!m) return fail(res, "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D");
+  if (!hasLLM()) return fail(res, "\u041D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u043A\u043B\u044E\u0447 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438 \u2014 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u043E\u0440\u0442\u0440\u0435\u0442 \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0441\u043E\u0437\u0434\u0430\u043D");
   try {
-    await staffPortrait(m);
+    const r = await staffPortrait(m);
+    if (!r.ok) {
+      m.pending = false;
+      m.verified = false;
+      m.portraitStatus = "not_found";
+      m.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+      save();
+      return fail(res, "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D \u0432 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445 \u2014 \u0437\u0430\u0433\u043B\u0443\u0448\u043A\u0430 \u043D\u0435 \u0441\u043E\u0437\u0434\u0430\u0432\u0430\u043B\u0430\u0441\u044C, \u0437\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u0435 \u043F\u0440\u043E\u0444\u0438\u043B\u044C \u0432\u0440\u0443\u0447\u043D\u0443\u044E", 404);
+    }
     save();
     res.json({ ok: 1, member: m });
   } catch (e) {
-    buildAnalyticalStaffPortrait(m);
-    save();
-    res.json({ ok: 1, member: m, fallback: true });
+    return fail(res, "\u041E\u0448\u0438\u0431\u043A\u0430 \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u0430: " + (e?.message || e));
   }
 });
 app.post("/api/admin/staff/portraits-all", admin, async (req, res) => {
+  if (!hasLLM()) return fail(res, "\u041D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u043A\u043B\u044E\u0447 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438 \u2014 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u043E\u0440\u0442\u0440\u0435\u0442\u044B \u043D\u0435 \u043C\u043E\u0433\u0443\u0442 \u0431\u044B\u0442\u044C \u0441\u043E\u0437\u0434\u0430\u043D\u044B");
   let list = (db.staff || []).filter((x) => req.body.all ? true : x.pending);
   if (req.body.teamId) list = list.filter((x) => x.teamId === req.body.teamId);
   const total = list.length;
   list = list.slice(0, 25);
-  let updated = 0, failed = 0;
+  let updated = 0, notFound = 0, failed = 0;
   for (const m of list) {
     try {
-      await staffPortrait(m);
-      updated++;
+      const r = await staffPortrait(m);
+      if (r.ok) {
+        updated++;
+      } else {
+        m.pending = false;
+        m.verified = false;
+        m.portraitStatus = "not_found";
+        m.updatedAt = (/* @__PURE__ */ new Date()).toISOString();
+        notFound++;
+      }
     } catch {
       failed++;
     }
     save();
   }
-  res.json({ ok: 1, updated, failed, left: Math.max(0, total - list.length) });
+  res.json({ ok: 1, updated, notFound, failed, left: Math.max(0, total - list.length) });
 });
 app.post("/api/admin/coach", admin, async (req, res) => {
-  const { name, role = "head", teamId = "", age: reqAge, nationality: reqNat, specialty: reqSpec, favoriteFormation = "4-3-3", bio: reqBio, style: reqStyle } = req.body;
+  const { name, role = "head", teamId = "", age: reqAge, nationality: reqNat, specialty: reqSpec, favoriteFormation = "", bio: reqBio, style: reqStyle, mode } = req.body;
   if (!name) return fail(res, "\u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u0424\u0418\u041E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0430");
   if (!db.staff) db.staff = [];
   const validRole = STAFF_ROLE_LIST.includes(role) ? role : "head";
   const roleMeta = STAFF_ROLES[validRole] || STAFF_ROLES.head;
-  let age2 = Number(reqAge) || 45;
-  let nat = reqNat ? String(reqNat).trim() : "\u0420\u043E\u0441\u0441\u0438\u044F";
-  let specialty = reqSpec ? String(reqSpec).trim() : roleMeta.desc;
-  let bio = reqBio ? String(reqBio).trim() : "";
-  if (hasLLM() && !bio) {
-    try {
-      const tm2 = team(teamId);
-      const prompt = `\u0421\u043E\u0441\u0442\u0430\u0432\u044C \u043F\u0440\u043E\u0444\u0438\u043B\u044C \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u043E\u0433\u043E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0430 \u043D\u0430 \u0434\u043E\u043B\u0436\u043D\u043E\u0441\u0442\u044C "${roleMeta.title}" (${name})${tm2 ? ` \u0432 \u043A\u043B\u0443\u0431 "${tm2.name}"` : ""}.
-\u041E\u043F\u0440\u0435\u0434\u0435\u043B\u0438 \u0435\u0433\u043E \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u044B\u0439 \u0432\u043E\u0437\u0440\u0430\u0441\u0442 (\u0447\u0438\u0441\u043B\u043E), \u0433\u0440\u0430\u0436\u0434\u0430\u043D\u0441\u0442\u0432\u043E (\u043D\u0430 \u0440\u0443\u0441\u0441\u043A\u043E\u043C), \u0443\u0437\u043A\u0443\u044E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E (1 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435) \u0438 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0439 \u043E\u043F\u044B\u0442/\u0431\u0438\u043E\u0433\u0440\u0430\u0444\u0438\u044E (2-3 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F).
-\u041E\u0442\u0432\u0435\u0442\u044C \u0441\u0442\u0440\u043E\u0433\u043E \u0432 JSON: { "age": 46, "nat": "\u0420\u043E\u0441\u0441\u0438\u044F", "specialty": "...", "bio": "..." }`;
-      const info = await llmJSON("\u0422\u044B \u2014 \u0444\u0443\u0442\u0431\u043E\u043B\u044C\u043D\u0430\u044F \u0441\u043F\u043E\u0440\u0442\u0438\u0432\u043D\u0430\u044F \u044D\u043D\u0446\u0438\u043A\u043B\u043E\u043F\u0435\u0434\u0438\u044F.", prompt, { temp: 0.4, max: 500 });
-      if (info.age) age2 = Number(info.age) || age2;
-      if (info.nat) nat = String(info.nat);
-      if (info.specialty) specialty = String(info.specialty);
-      if (info.bio) bio = String(info.bio);
-    } catch {
-    }
-  }
   const tm = team(teamId);
-  const member = {
+  const reqBioClean = cleanStr(reqBio, 1200);
+  const useAI = mode === "ai" || (mode !== "manual" && !reqBioClean);
+  const member: any = {
     id: "staff_" + uid(),
     name: String(name).trim(),
     role: validRole,
@@ -45050,14 +45001,29 @@ app.post("/api/admin/coach", admin, async (req, res) => {
     teamName: tm ? tm.name : "",
     freeAgent: !tm,
     appointedAt: tm ? (/* @__PURE__ */ new Date()).toISOString() : void 0,
-    age: age2,
-    nationality: nat,
-    specialty,
-    favoriteFormation: validRole === "head" ? favoriteFormation || "4-3-3" : void 0,
-    style: validRole === "head" ? reqStyle || "possession" : void 0,
-    styleTitle: validRole === "head" ? "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u0441\u0442\u0438\u043B\u044C" : void 0,
-    bio: bio || `${name} \u2014 ${roleMeta.title.toLowerCase()}${tm ? ` \u043A\u043B\u0443\u0431\u0430 \xAB${tm.name}\xBB` : ""}. ${specialty}.`
+    age: Number(reqAge) >= 25 && Number(reqAge) <= 85 ? Math.round(Number(reqAge)) : void 0,
+    nationality: reqNat ? String(reqNat).trim() : "",
+    specialty: reqSpec ? cleanStr(reqSpec, 300) : "",
+    favoriteFormation: validRole === "head" ? (favoriteFormation || "") : void 0,
+    style: validRole === "head" ? (reqStyle || "") : void 0,
+    styleTitle: validRole === "head" ? "" : void 0,
+    bio: reqBioClean || "",
+    pending: false,
+    verified: false
   };
+  if (useAI) {
+    if (!hasLLM()) {
+      return fail(res, "\u041D\u0435 \u043D\u0430\u0441\u0442\u0440\u043E\u0435\u043D \u043A\u043B\u044E\u0447 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438 \u2014 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0439 \u043F\u0440\u043E\u0444\u0438\u043B\u044C \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u0441\u043E\u0437\u0434\u0430\u043D");
+    }
+    try {
+      const r = await staffPortrait(member);
+      if (!r.ok) {
+        return fail(res, "\u0421\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D \u0432 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445 \u2014 \u0437\u0430\u0433\u043B\u0443\u0448\u043A\u0430 \u043D\u0435 \u0441\u043E\u0437\u0434\u0430\u0432\u0430\u043B\u0430\u0441\u044C, \u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0432\u0440\u0443\u0447\u043D\u0443\u044E", 404);
+      }
+    } catch (e) {
+      return fail(res, "\u041E\u0448\u0438\u0431\u043A\u0430 \u0418\u0418 \u043F\u0440\u0438 \u043F\u043E\u0438\u0441\u043A\u0435 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0430: " + (e?.message || e));
+    }
+  }
   if (tm && validRole === "head") delete tm.coachVacant;
   db.staff.push(member);
   save();
@@ -47310,18 +47276,18 @@ async function enrichEuropeanPlayer(playerName, feeStr, transferType = "transfer
   const hAge = parseEuroAge(hints?.age);
   const hClub = String(hints?.fromClub || "").trim();
   const hNat = String(hints?.nationality || "").trim();
-  let pos = hPos || "ЦП";
-  let age2 = hAge || 24;
-  let nationality = hNat || "Иностранец";
-  let fromClub = hClub || "Зарубежный клуб";
-  let marketValue = feeStr || "€10.0M";
-  let style = "Легионер с опытом выступлений в европейском чемпионате";
+  let pos = hPos || "";
+  let age2 = hAge || null;
+  let nationality = hNat || "";
+  let fromClub = hClub || "";
+  let marketValue = feeStr || "";
+  let style = "";
   const applyHints = (resObj) => ({
     ...resObj,
-    pos: hPos || resObj.pos,
-    age: hAge || resObj.age,
-    nationality: hNat || resObj.nationality,
-    fromClub: hClub || resObj.fromClub
+    pos: hPos || resObj.pos || "",
+    age: hAge || resObj.age || null,
+    nationality: hNat || resObj.nationality || "",
+    fromClub: hClub || resObj.fromClub || ""
   });
   if (hasLLM()) {
     try {
@@ -47331,52 +47297,36 @@ async function enrichEuropeanPlayer(playerName, feeStr, transferType = "transfer
         hNat ? `страна/гражданство: ${hNat}` : "",
         hClub ? `текущий клуб: ${hClub}` : ""
       ].filter(Boolean).join(", ");
-      const prompt = `Ты — международная футбольная база данных и скаутская служба Transfermarkt. Найди реального футболиста "${cleanName}"${hintCtx ? ` (указанные данные: ${hintCtx})` : ""}.
-Определи:
+      const prompt = `Ты — объективная международная футбольная база данных и скаутская служба Transfermarkt. Найди реального футболиста "${cleanName}"${hintCtx ? ` (подсказка: ${hintCtx})` : ""}.
+Если игрока НЕ знаешь достоверно — верни {"found":false} и ничего не выдумывай!
+Если знаешь реально:
+- found: true
 - pos: точное основное амплуа игрока (СТРОГО ОДНО ИЗ: ВР, ЦЗ, ЛЗ, ПЗ, ОП, ЦП, АП, ЛВ, ПВ, ЦФ)
-- altPositions: до 2 дополнительных позиций из того же списка (если игрок реально играет на 2-3 позициях), иначе []
-- age: точный возраст (число)
+- altPositions: до 2 дополнительных позиций из того же списка, иначе []
+- age: точный реальный возраст (число)
 - nationality: страна/гражданство на русском языке
-- fromClub: текущий или последний реальный европейский или мировой клуб
-- marketValue: ориентировочная рыночная стоимость Transfermarkt (например: "€15M", "€50M", "€4.5M")
-- style: стиль игры и сильные стороны (1 краткое предложение)
+- fromClub: текущий реальный клуб
+- marketValue: ориентировочная рыночная стоимость Transfermarkt (например: "€15M", "€4.5M")
+- style: честный стиль игры (плюсы И реальные минусы/ошибки, 1 предложение)
 
-Ответь строго в JSON:
-{
-  "pos": "ЦФ",
-  "altPositions": ["ЛВ"],
-  "age": 26,
-  "nationality": "Швеция",
-  "fromClub": "Спортинг",
-  "marketValue": "€70M",
-  "style": "Мощный завершитель атак с великолепным голевым чутьём и дриблингом"
-}`;
-      const info = await llmJSON("Ты — футбольная база данных.", prompt, { task: "enrich-player", temp: 0.2, max: 400 });
-      if (!hPos && info?.pos && POSES.includes(info.pos)) pos = info.pos;
-      const altPositions = normalizeAltPositions(info?.altPositions, hPos || pos);
-      if (!hAge && info?.age && Number(info.age) >= 16 && Number(info.age) <= 45) age2 = Number(info.age);
-      if (!hNat && info?.nationality) nationality = String(info.nationality);
-      if (!hClub && info?.fromClub) fromClub = String(info.fromClub);
-      if (info?.marketValue) marketValue = String(info.marketValue);
-      if (info?.style) style = String(info.style);
-      return applyHints({ pos, altPositions, age: age2, nationality, fromClub, marketValue, style });
+Ответь строго в JSON.`;
+      const grounded = provList()[0]?.n === "gemini";
+      const info = await llmJSON("Ты — строгая футбольная база данных. Выдавай только реальные факты; неизвестных игроков не выдумывай (found:false).", prompt, { task: "enrich-player", temp: 0.2, max: 500, grounded });
+      if (info && info.found !== false) {
+        if (!hPos && info?.pos && POSES.includes(info.pos)) pos = info.pos;
+        const altPositions = normalizeAltPositions(info?.altPositions, hPos || pos || "ЦП");
+        if (!hAge && info?.age && Number(info.age) >= 16 && Number(info.age) <= 45) age2 = Number(info.age);
+        if (!hNat && info?.nationality) nationality = String(info.nationality);
+        if (!hClub && info?.fromClub) fromClub = String(info.fromClub);
+        if (info?.marketValue) marketValue = String(info.marketValue);
+        if (info?.style) style = String(info.style);
+        return applyHints({ pos, altPositions, age: age2, nationality, fromClub, marketValue, style });
+      }
     } catch (e) {
-      console.log("[Enrich Fallback] enrichEuropeanPlayer falling back to local data");
+      console.warn("[enrichEuropeanPlayer] LLM unavailable/error:", e?.message || e);
     }
   }
-  if (/гюлер|guler/i.test(cleanName)) {
-    return applyHints({ pos: "АП", age: 21, nationality: "Турция", fromClub: "Реал Мадрид", marketValue: "€45M", style: "Виртуозный плеймейкер с филигранным видением поля и пасом" });
-  }
-  if (/дьёкереш|gyokeres|гиокереш/i.test(cleanName)) {
-    return applyHints({ pos: "ЦФ", age: 28, nationality: "Швеция", fromClub: "Спортинг", marketValue: "€70M", style: "Неудержимый форвард-бомбардир таранного типа" });
-  }
-  if (/эндрик|endrick/i.test(cleanName)) {
-    return applyHints({ pos: "ЦФ", age: 20, nationality: "Бразилия", fromClub: "Реал Мадрид", marketValue: "€60M", style: "Взрывной бразильский вундеркинд с пушечным ударом" });
-  }
-  if (/леонардо|leonardo/i.test(cleanName)) {
-    return applyHints({ pos: "ЦФ", age: 23, nationality: "Бразилия", fromClub: "Бенфика", marketValue: "€25M", style: "Быстрый и пластичный бразильский нападающий штрафной площади" });
-  }
-  return applyHints({ pos, age: age2, nationality, fromClub, marketValue: feeStr || "€5.0M", style });
+  return applyHints({ pos, age: age2, nationality, fromClub, marketValue, style });
 }
 const EURO_COUNTRY_RE = /^(?:россия|беларусь|белоруссия|казахстан|армения|кыргызстан|киргизия|узбекистан|грузия|азербайджан|украина|молдова|бразилия|аргентина|уругвай|колумбия|чили|эквадор|парагвай|перу|венесуэла|мексика|сша|канада|коста-рика|испания|франция|германия|италия|англия|португалия|нидерланды|голландия|бельгия|сербия|хорватия|босния|черногория|словения|словакия|чехия|польша|венгрия|румыния|болгария|греция|турция|швеция|норвегия|дания|финляндия|исландия|швейцария|австрия|шотландия|уэльс|ирландия|албания|северная македония|македония|нигерия|сенегал|марокко|камерун|гана|кот-д'?ивуар|египет|алжир|тунис|мали|гвинея|юар|замбия|др конго|конго|кабо-верде|ангола|япония|южная корея|корея|иран|китай|австралия|новая зеландия|израиль|саудовская аравия)$/i;
 app.post("/api/club/transfer-request", needClub, async (req, res) => {

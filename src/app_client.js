@@ -17414,7 +17414,7 @@ function lineupForm(box, f, c, withT, app) {
             : 'Все выбранные игроки старта свежие или в отличном игровом тонусе — готовы на весь матч.'));
 
       liveBox.innerHTML = `
-        ${coach ? `<div class="muted small" style="margin-bottom:6px"><b>👔 Главный тренер:</b> ${e(coach.name)}${isAdmin ? ` (профиль: ${e(coach.styleTitle || coach.style || 'сбалансированный')}, схема: ${e(coach.favoriteFormation || '4-3-3')})` : ''}</div>` : ''}
+        ${coach ? `<div class="muted small" style="margin-bottom:6px"><b>👔 Главный тренер:</b> ${e(coach.name)}${isAdmin && (coach.styleTitle || coach.style || coach.favoriteFormation) ? ` (${[coach.styleTitle || coach.style ? `профиль: ${e(coach.styleTitle || coach.style)}` : '', coach.favoriteFormation ? `схема: ${e(coach.favoriteFormation)}` : ''].filter(Boolean).join(', ')})` : ''}</div>` : ''}
         ${slotEntries.length > 0 && (noRestrictions || slotEntries.length === 11) ? `
         <div style="margin-top:6px">
           <div style="font-weight:700;margin-bottom:4px">🧭 Соответствие позициям в схеме</div>
@@ -21152,7 +21152,7 @@ async function pgAdmin(app) {
             if (p.yellowText) parts.push(`<div class="muted small" style="margin-top:2px">🟨 ${e(p.yellowText)}</div>`);
             return parts.length ? parts.join(' ') : '<span class="muted small">готов</span>';
           })()}</td>
-          <td class="l">${p.verified ? '<span class="tag">нейросеть</span>' : '<span class="tag bg">вручную / пусто</span>'}</td>
+          <td class="l">${p.portraitNotFound ? '<span class="tag" style="background:#fef2f2;color:#991b1b;border-color:#fca5a5" title="Игрок не найден в достоверных данных — заполните карточку вручную">не найден в ИИ</span>' : (p.verified ? '<span class="tag">нейросеть</span>' : '<span class="tag bg">вручную / пусто</span>')}</td>
           <td style="white-space:nowrap">${(p.familyTargets || []).map(ft => `<button type="button" class="btn alt sm" data-admin-fam-move="${p.id}" data-from="${e(p.teamId)}" data-to="${e(ft.id)}" style="border-color:#86efac;color:#14532d;background:#f0fdf4" title="Быстрый перевод в «${e(ft.name)}»">${ft.isMain ? '↑ В основу' : `→ ${e(ft.name)}`}</button>`).join(' ')} <button class="btn alt sm" data-pm="${p.id}" style="border-color:#a5b4fc;color:#3730a3;background:#eef2ff" title="Переместить в другой клуб, Европу или свободные агенты">↔ Переместить</button> <button class="btn alt sm" data-pl-loan="${p.id}" title="Настроить или изменить срок аренды">${hasLn ? '✏️ Срок' : '🔄 Аренда'}</button> <button class="btn sm" data-pp="${p.id}" title="Сделать портрет (ИИ)">🧑‍🎨 Портрет</button> <button class="btn alt sm" data-pe="${p.id}">Править</button></td>
         </tr>`;
       }).join('') || '<tr><td colspan="9" class="empty">В базе данных нет игроков. Вы можете добавить игрока кнопкой «+ Игрок»</td></tr>'}</tbody></table>`;
@@ -23112,15 +23112,15 @@ async function pgAdmin(app) {
           </div>
           <div style="flex:0.8;min-width:80px">
             <label class="small muted">Возраст</label>
-            <input id="stf_new_age" type="number" value="45" min="25" max="80" style="width:100%">
+            <input id="stf_new_age" type="number" value="" placeholder="Опц." min="25" max="85" style="width:100%">
           </div>
           <div style="flex:1;min-width:110px">
             <label class="small muted">Гражданство</label>
-            <input id="stf_new_nat" value="Россия" style="width:100%">
+            <input id="stf_new_nat" value="" placeholder="Напр. Россия" style="width:100%">
           </div>
           <div class="row" style="gap:6px;margin-top:4px">
-            <button class="btn" id="stf_btn_ai" title="Нейросеть сама найдёт информацию и составит подробный рассказ/профиль">Создать профиль (ИИ)</button>
-            <button class="btn alt" id="stf_btn_man">Добавить</button>
+            <button class="btn" id="stf_btn_ai" title="Нейросеть найдёт реальные данные и составит честный профиль без прикрас">Создать профиль (ИИ)</button>
+            <button class="btn alt" id="stf_btn_man">Добавить вручную</button>
           </div>
         </div>
       </div>
@@ -23152,12 +23152,12 @@ async function pgAdmin(app) {
               <td class="l">
                 <div style="font-weight:700;font-size:14.5px;color:var(--ink)">${e(c.name)}</div>
                 ${c.specialty ? `<div class="small" style="color:var(--deep);font-weight:600;margin-top:2px">${e(c.specialty)}</div>` : ''}
-                ${c.pending ? `<div class="small" style="margin-top:3px"><span class="tag" style="background:#fef9c3;color:#854d0e;border-color:#fde047">ждёт портрета ИИ</span></div>` : ''}
+                ${c.pending ? `<div class="small" style="margin-top:3px"><span class="tag" style="background:#fef9c3;color:#854d0e;border-color:#fde047">ждёт портрета ИИ</span></div>` : (c.portraitStatus === 'not_found' ? `<div class="small" style="margin-top:3px"><span class="tag" style="background:#fef2f2;color:#991b1b;border-color:#fca5a5">не найден в ИИ — заполните вручную</span></div>` : '')}
                 ${c.brief ? `<div class="small" style="white-space:normal;max-width:340px;line-height:1.35;margin-top:3px;color:#475569">📝 От клуба: ${e(c.brief)}</div>` : ''}
                 ${c.bio ? `<div class="muted small" style="white-space:normal;max-width:340px;line-height:1.35;margin-top:3px">${e(c.bio)}</div>` : ''}
               </td>
-              <td><b>${c.age || 45}</b></td>
-              <td class="l">${e(c.nationality || c.nat || 'Россия')}</td>
+              <td><b>${c.age || '—'}</b></td>
+              <td class="l">${e(c.nationality || c.nat || '—')}</td>
               <td class="l">
                 <div class="row" style="gap:6px">
                   <select class="ch_tm" data-cid="${c.id}" style="max-width:160px;font-size:12px">
@@ -23218,9 +23218,15 @@ async function pgAdmin(app) {
         if (!name) return toast('Укажите ФИО специалиста', true);
         const role = ab.querySelector('#stf_new_role')?.value || $('#stf_new_role')?.value || 'assistant';
         const teamId = ab.querySelector('#stf_new_team')?.value || $('#stf_new_team')?.value || '';
-        const age = Number(ab.querySelector('#stf_new_age')?.value || $('#stf_new_age')?.value) || 45;
-        const nationality = (ab.querySelector('#stf_new_nat')?.value || $('#stf_new_nat')?.value || '').trim() || 'Россия';
-        const r = await act(() => api('/admin/coach', { name, role, teamId, age, nationality }), 'Профиль сформирован нейросетью');
+        const ageRaw = Number(ab.querySelector('#stf_new_age')?.value || $('#stf_new_age')?.value);
+        const age = ageRaw >= 25 && ageRaw <= 85 ? Math.round(ageRaw) : undefined;
+        const nationality = (ab.querySelector('#stf_new_nat')?.value || $('#stf_new_nat')?.value || '').trim();
+        stfBtnAi.disabled = true;
+        const oldTxt = stfBtnAi.textContent;
+        stfBtnAi.textContent = 'Ищу реальные данные…';
+        const r = await act(() => api('/admin/coach', { name, role, teamId, age, nationality, mode: 'ai' }), 'Реальный профиль сформирован нейросетью');
+        stfBtnAi.disabled = false;
+        stfBtnAi.textContent = oldTxt;
         if (r) re();
       };
     }
@@ -23233,23 +23239,27 @@ async function pgAdmin(app) {
         if (!name) return toast('Укажите ФИО специалиста', true);
         const role = ab.querySelector('#stf_new_role')?.value || $('#stf_new_role')?.value || 'assistant';
         const teamId = ab.querySelector('#stf_new_team')?.value || $('#stf_new_team')?.value || '';
-        const age = Number(ab.querySelector('#stf_new_age')?.value || $('#stf_new_age')?.value) || 45;
-        const nationality = (ab.querySelector('#stf_new_nat')?.value || $('#stf_new_nat')?.value || '').trim() || 'Россия';
-        const r = await act(() => api('/admin/coach', { name, role, teamId, age, nationality, bio: `${name} — ${roleTitles[role] || 'специалист штаба'}.` }), 'Специалист добавлен');
+        const ageRaw = Number(ab.querySelector('#stf_new_age')?.value || $('#stf_new_age')?.value);
+        const age = ageRaw >= 25 && ageRaw <= 85 ? Math.round(ageRaw) : undefined;
+        const nationality = (ab.querySelector('#stf_new_nat')?.value || $('#stf_new_nat')?.value || '').trim();
+        const r = await act(() => api('/admin/coach', { name, role, teamId, age, nationality, bio: '', mode: 'manual' }), 'Специалист добавлен');
         if (r) re();
       };
     }
 
     // Портрет ИИ: одному и всем ожидающим
     ab.querySelectorAll('[data-stf-portrait]').forEach(b => b.onclick = async () => {
+      const oldTxt = b.textContent;
       b.disabled = true;
+      b.textContent = '…';
       const r = await act(() => api('/admin/staff/portrait', { id: b.dataset.stfPortrait }), 'Портрет готов');
-      if (r) re(); else b.disabled = false;
+      if (r) re();
+      else { b.disabled = false; b.textContent = oldTxt; re(); }
     });
     $('#stf_all_portraits') && ($('#stf_all_portraits').onclick = async ev => {
       ev.target.disabled = true;
       const r = await act(() => api('/admin/staff/portraits-all', {}));
-      if (r) { toast(`Портретов готово: ${r.updated}${r.failed ? `, не вышло: ${r.failed}` : ''}${r.left ? `, осталось: ${r.left} (нажмите ещё раз)` : ''}`); re(); } else ev.target.disabled = false;
+      if (r) { toast(`Портретов готово: ${r.updated}${r.notFound ? `, не найдено в ИИ: ${r.notFound}` : ''}${r.failed ? `, не вышло: ${r.failed}` : ''}${r.left ? `, осталось: ${r.left} (нажмите ещё раз)` : ''}`); re(); } else ev.target.disabled = false;
     });
 
     // Одобрение / отклонение заявок на смену главного тренера
@@ -23300,16 +23310,16 @@ async function pgAdmin(app) {
           </div>
           <div style="flex:0.6">
             <label>Возраст</label>
-            <input id="ed_stf_age" type="number" value="${s.age || 45}" style="width:100%">
+            <input id="ed_stf_age" type="number" value="${s.age || ''}" placeholder="Опц." style="width:100%">
           </div>
           <div style="flex:1">
             <label>Гражданство</label>
-            <input id="ed_stf_nat" value="${e(s.nationality || s.nat || 'Россия')}" style="width:100%">
+            <input id="ed_stf_nat" value="${e(s.nationality || s.nat || '')}" placeholder="Напр. Россия" style="width:100%">
           </div>
         </div>
         ${s.role === 'head' ? `
         <label>Любимая тактическая схема</label>
-        <input id="ed_stf_fm" value="${e(s.favoriteFormation || '4-3-3')}" style="width:100%;margin-bottom:8px">` : ''}
+        <input id="ed_stf_fm" value="${e(s.favoriteFormation || '')}" placeholder="Напр. 4-3-3" style="width:100%;margin-bottom:8px">` : ''}
         <label>Специализация в штабе</label>
         <input id="ed_stf_spec" value="${e(s.specialty || '')}" placeholder="Напр. Подготовка вратарей к пенальти" style="width:100%;margin-bottom:8px">
         <label>Биография и опыт работы</label>
